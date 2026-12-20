@@ -507,12 +507,12 @@ Object.assign(PDB,{
 });
 DX.push(
  ["Z34.0","Supervision of normal first pregnancy"],["Z34.8","Supervision of other normal pregnancy"],
- ["Z35.5","Supervision of elderly primigravida"],["Z35.8","Supervision of other high-risk pregnancies"],
+ ["Z35.51","Supervision of primigravida with advanced maternal age"],["Z35.8","Supervision of other high-risk pregnancies"],
  ["Z36.3","Antenatal screening for malformations using ultrasound and other physical methods"],["Z39.2","Routine postpartum follow-up"],
  ["O10.0","Pre-existing essential hypertension complicating pregnancy, childbirth and the puerperium"],
  ["O13","Gestational [pregnancy-induced] hypertension"],["O14.1","Severe pre-eclampsia"],["O15.0","Eclampsia in pregnancy"],
- ["O24.4","Diabetes mellitus arising in pregnancy"],["O36.5","Maternal care for known or suspected poor fetal growth"],
- ["O99.0","Anaemia complicating pregnancy, childbirth and the puerperium"],
+ ["O24.41","Diabetes mellitus arising at or after 24 weeks gestation, non-insulin treated"],["O36.5","Maternal care for poor fetal growth"],
+ ["O99.01","Anaemia in pregnancy"],
  ["O72.1","Other immediate postpartum haemorrhage"],["O72.2","Delayed and secondary postpartum haemorrhage"]
 );
 ORD.push(
@@ -544,7 +544,7 @@ function mewsCalc(f,postnatal){
  return{parts:p,tot,complete:done.length===6,band,si}
 }
 function obClaims(){return [
- {id:"2104",pt:"نوف علي الشمراني",payer:"Al-Waha",date:"10-12-2026",st:"Draft",dx:["O99.0"],note:"Doctor note: G2P1 at 26 weeks, routine antenatal visit. Routine GDM screening (OGTT 75 g) per ANC guideline. Hb 10.2 g/dL – iron started.",issue:"Line 3 (OGTT 75 g): no linked diagnosis justifies this service (medical necessity).",lines:[{c:"CONS",n:"Consultation – Family Medicine",p:250,dx:"O99.0"},{c:"CBC",n:"Complete Blood Count (CBC)",p:54,dx:"O99.0"},{c:"OGTT",n:"Oral Glucose Tolerance Test 75 g",p:80,dx:""}]},
+ {id:"2104",pt:"نوف علي الشمراني",payer:"Al-Waha",date:"10-12-2026",st:"Draft",dx:["O99.01"],note:"Doctor note: G2P1 at 26 weeks, routine antenatal visit. Routine GDM screening (OGTT 75 g) per ANC guideline. Hb 10.2 g/dL – iron started.",issue:"Line 3 (OGTT 75 g): no linked diagnosis justifies this service (medical necessity).",lines:[{c:"CONS",n:"Consultation – Family Medicine",p:250,dx:"O99.01"},{c:"CBC",n:"Complete Blood Count (CBC)",p:54,dx:"O99.01"},{c:"OGTT",n:"Oral Glucose Tolerance Test 75 g",p:80,dx:""}]},
  {id:"2099",pt:"منال حسن الزهراني",payer:"Al-Waha",date:"04-12-2026",st:"Rejected",dx:["O36.5"],reason:"Prior authorization number is missing for: Obstetric US – Fetal Growth & Umbilical Artery Doppler",lines:[{c:"CONS",n:"Consultation – Family Medicine",p:250,dx:"O36.5"},{c:"USGRW",n:"Obstetric US – Fetal Growth & Umbilical Artery Doppler",p:550,dx:"O36.5"}],pa:""},
  {id:"2090",pt:"هند سعيد الحربي",payer:"Al-Waha",date:"01-12-2026",st:"Paid",dx:["Z34.0"],lines:[{c:"CONS",n:"Consultation – Family Medicine",p:250,dx:"Z34.0"},{c:"USNT",n:"Obstetric US – Dating & NT",p:300,dx:"Z34.0"}]}
 ];}
@@ -582,13 +582,13 @@ SC.push(
  init:s=>{s.screen="worklist";s.f.cc="Antenatal booking – first pregnancy"},
  steps:[obOpen("1021098765","T 36.7 · P 80 · BP 128/80 · SpO2 99% · Wt 94 kg · BMI 36.2"),
  {k:"hpi",a:"free",min:5,demo:"G1P0 at 11+3 weeks, age 37, BMI 36.2. No previous HTN or diabetes. Risk factors: maternal age 35-39, BMI 30-39.9, first pregnancy.",say:"اكتب القصة (مثال: أول حمل، عمر 37، وزن زائد، لا ضغط ولا سكر سابق)",why:"وثّق كل عامل خطورة بوضوح — هو مبرر الإحالة وأي خدمة إضافية لاحقاً."},
- ...obDx("Z35.5","Z35","حمل أول في عمر 35 فأكثر = Z35.5 (Supervision of elderly primigravida) — يعكس أن الحمل تحت إشراف عالي الخطورة."),
+ ...obDx("Z35.51","Z35","حمل أول في عمر 35 فأكثر = Z35.51 (Supervision of primigravida with advanced maternal age) — يعكس أن الحمل تحت إشراف عالي الخطورة."),
  {k:"pathway",a:"select",v:OBPATH[1],say:"المسار: AMBER – Assisted Care",why:"عمر 35–39 (كهرماني) + BMI 30–39.9 (كهرماني) = عاملان كهرمانيان بدون أحمر → رعاية مساعدة في المستشفى الثانوي. (3 كهرمانية فأكثر = تقييم استشاري لمرة واحدة)."},
  {k:"urgency",a:"select",v:OBURG[1],say:"الإحالة: Routine (≤ 2 weeks)",why:"حالة مستقرة اكتُشفت في الحجز = إحالة روتينية خلال أسبوعين."},
  {k:"asa",a:"select",v:OBASA[1],say:"الأسبرين: 150 mg ليلاً من 12 إلى 36 أسبوع",why:"عاملان متوسطان (أول حمل + BMI ≥35) = يُعطى الأسبرين. موانعه: قرحة نشطة، اضطراب نزف، حساسية."},
  {k:"tabOrders",a:"click",say:"افتح «Orders»",why:"—",do:s=>{s.tab="orders";s.f.ordq=""}},
- ...obOrd("REFOB","Referral","Z35.5","الإحالة الإلكترونية للمستشفى الثانوي مع نقل السجل كاملاً."),
- ...obOrd("USNT","Dating","Z35.5","أشعة NT في وقتها حتى مع الإحالة — لا تضيع النافذة 11–13+6."),
+ ...obOrd("REFOB","Referral","Z35.51","الإحالة الإلكترونية للمستشفى الثانوي مع نقل السجل كاملاً."),
+ ...obOrd("USNT","Dating","Z35.51","أشعة NT في وقتها حتى مع الإحالة — لا تضيع النافذة 11–13+6."),
  ...obEnd]},
 {id:"ob-htn",track:OBT,ic:"🩸",title:"ارتفاع الضغط في الحمل",desc:"ضغط 152/98 في الأسبوع 30: O13، فحوص PET، وإحالة عاجلة 24–72 ساعة.",role:"Doctor",wl:["1019876543","1032109876"],
  ob:{ga:"30+1 weeks",gp:"G2 P1",note:"BP 152/98, repeat 150/96 · no headache / visual symptoms"},
@@ -607,7 +607,7 @@ SC.push(
  ob:{ga:"31+2 weeks",gp:"G3 P2",note:"SFH 27 cm (expected ≈31) · reduced growth on chart"},
  init:s=>{s.screen="worklist";s.f.cc="32-week visit – small for dates";s.paNo="PA-779340"},
  steps:[obOpen("1018765432","T 36.8 · P 84 · BP 118/74 · SpO2 99% · SFH 27 cm at 31+2 wks"),
- ...obDx("O36.5","O36","اشتباه تأخر النمو = O36.5 (Maternal care for known or suspected poor fetal growth) — يطابق التوثيق ويبرّر الأشعة."),
+ ...obDx("O36.5","O36","اشتباه تأخر النمو = O36.5 (Maternal care for poor fetal growth) — يطابق التوثيق ويبرّر الأشعة."),
  {k:"pathway",a:"select",v:OBPATH[1],say:"المسار: AMBER",why:"Suspected SGA/IUGR = عامل كهرماني عاجل. لو تأكد شديد (<3rd centile أو غياب جريان الدوبلر) = أحمر MFM."},
  {k:"urgency",a:"select",v:OBURG[2],say:"الإحالة: Urgent (24–72 hours)",why:"اشتباه SGA في الدليل = إحالة عاجلة."},
  {k:"tabOrders",a:"click",say:"افتح «Orders»",why:"—",do:s=>{s.tab="orders";s.f.ordq=""}},
@@ -644,7 +644,7 @@ SC.push(
  {k:"btnAddClmDx",a:"click",say:"التوثيق يقول «زيارة حمل روتينية 26 أسبوع» — اضغط «+ Add Diagnosis»",why:"نضيف فقط ما وثّقه الطبيب.",do:s=>{s.addDx=true}},
  {k:"clmDx",a:"select",v:"Z34.8",say:"اختر: Z34.8 - Supervision of other normal pregnancy",why:"حمل ثاني متابعة روتينية = Z34.8. هذا الكود هو مبرر فحص سكر الحمل الروتيني 24–28 أسبوع."},
  {k:"btnClmDxOk",a:"click",say:"اضغط «Add»",why:"—",do:s=>{cl(s).dx.push("Z34.8");s.addDx=false}},
- {k:"lnk_OGTT",a:"select",v:"Z34.8",say:"اربط بند OGTT بـ Z34.8",why:"فحص OGTT مربوط بالأنيميا O99.0 ما له مبرر — يُرفض MN (عدم الضرورة الطبية)."},
+ {k:"lnk_OGTT",a:"select",v:"Z34.8",say:"اربط بند OGTT بـ Z34.8",why:"فحص OGTT مربوط بالأنيميا O99.01 ما له مبرر — يُرفض MN (عدم الضرورة الطبية)."},
  {k:"btnClmSave",a:"click",say:"اضغط «Save»",why:"—",do:s=>{const c=cl(s);c.lines[2].dx="Z34.8";c.st="Ready";c.issue=null;s.screen="claims";s.valid=false;s.toast="CLM-2104 corrected · Ready"}},
  {k:"chk_2104",a:"click",say:"حدّد CLM-2104",why:"—",do:s=>{s.sel=["2104"]}},
  {k:"btnSubmit",a:"click",say:"اضغط «Submit to NPHIES»",why:"خلال 60 يوم من تاريخ الخدمة.",do:s=>{cl(s,"2104").st="Submitted";s.sel=[];s.toast="CLM-2104 submitted"}},
@@ -1125,7 +1125,7 @@ const RF=[
 ];
 const ASA_H=["Hypertensive disorder in a previous pregnancy","Chronic kidney disease (stage 3–5)","Autoimmune disease (SLE, APS)","Type 1 or type 2 diabetes","Chronic hypertension"];
 const ASA_M=["First pregnancy","Age ≥40 years","Pregnancy interval >10 years","BMI ≥35 kg/m² at booking","Family history of pre-eclampsia","Multiple pregnancy"];
-const OBCODES=[["Z34.0","Supervision of normal first pregnancy","زيارات الحمل الطبيعي الأول"],["Z34.8","Supervision of other normal pregnancy","زيارات الحمل الطبيعي (غير الأول)"],["Z35.5","Supervision of elderly primigravida","أول حمل بعمر 35 فأكثر"],["Z35.8","Supervision of other high-risk pregnancies","حمل عالي الخطورة لعامل آخر موثّق"],["Z36.3","Antenatal screening for malformations using ultrasound and other physical methods","أشعة المسح للتشوهات"],["Z39.2","Routine postpartum follow-up","زيارة النفاس 6–8 أسابيع"],["O10.0","Pre-existing essential hypertension complicating pregnancy, childbirth and the puerperium","ضغط مزمن قبل الحمل"],["O13","Gestational [pregnancy-induced] hypertension","ضغط حملي بعد 20 أسبوع بلا تسمم"],["O14.1","Severe pre-eclampsia","تسمم حمل شديد"],["O15.0","Eclampsia in pregnancy","تشنج تسمم الحمل"],["O24.4","Diabetes mellitus arising in pregnancy","سكري الحمل"],["O36.5","Maternal care for known or suspected poor fetal growth","اشتباه/تأكد تأخر النمو"],["O99.0","Anaemia complicating pregnancy, childbirth and the puerperium","أنيميا الحمل"],["O72.1","Other immediate postpartum haemorrhage","نزيف أولي بعد الولادة (أول 24 ساعة)"],["O72.2","Delayed and secondary postpartum haemorrhage","نزيف ثانوي (24 ساعة–12 أسبوع)"]];
+const OBCODES=[["Z34.0","Supervision of normal first pregnancy","زيارات الحمل الطبيعي الأول"],["Z34.8","Supervision of other normal pregnancy","زيارات الحمل الطبيعي (غير الأول)"],["Z35.51","Supervision of primigravida with advanced maternal age","أول حمل بعمر 35 فأكثر"],["Z35.8","Supervision of other high-risk pregnancies","حمل عالي الخطورة لعامل آخر موثّق"],["Z36.3","Antenatal screening for malformations using ultrasound and other physical methods","أشعة المسح للتشوهات"],["Z39.2","Routine postpartum follow-up","زيارة النفاس 6–8 أسابيع"],["O10.0","Pre-existing essential hypertension complicating pregnancy, childbirth and the puerperium","ضغط مزمن قبل الحمل"],["O13","Gestational [pregnancy-induced] hypertension","ضغط حملي بعد 20 أسبوع بلا تسمم"],["O14.1","Severe pre-eclampsia","تسمم حمل شديد"],["O15.0","Eclampsia in pregnancy","تشنج تسمم الحمل"],["O24.41","Diabetes mellitus arising at or after 24 weeks gestation, non-insulin treated","سكري الحمل (بدون إنسولين) — الخانة الخامسة حسب العلاج"],["O36.5","Maternal care for poor fetal growth","اشتباه/تأكد تأخر النمو"],["O99.01","Anaemia in pregnancy","أنيميا الحمل"],["O72.1","Other immediate postpartum haemorrhage","نزيف أولي بعد الولادة (أول 24 ساعة)"],["O72.2","Delayed and secondary postpartum haemorrhage","نزيف ثانوي (24 ساعة–12 أسبوع)"]];
 const L=t=>`<span dir="ltr">${t}</span>`;
 function renderGuide(){
  const dets=(t,b,open)=>`<details class="gd"${open?" open":""}><summary>${t}</summary><div class="gb">${b}</div></details>`;
@@ -1153,7 +1153,7 @@ function renderGuide(){
  ${dets("🧬 الفحوص الجينية في الحمل",`<ul><li>الطلب حصراً من <b>طب الأم والجنين (MFM) أو الوراثة</b>. طبيب الأسرة والقابلة: يكتشفون الاستطباب ويقدّمون استشارة أولية ويحوّلون.</li><li>${L("Combined screening")} 11–13+6. ${L("cfDNA / NIPT")} من 10 أسابيع — فحص مسح وليس تشخيص، ولا يغني عن أشعة التشوهات.</li><li>${L("CVS")} 11–13+6، ${L("Amniocentesis")} من 15 أسبوع. استطباب: نتيجة مسح عالية، تشوه بالأشعة، طفل سابق بمرض وراثي، انتقال متوازن، أبوين حاملين لنفس المرض، عمر متقدم بعد الاستشارة.</li><li>للتأمين: لا تطلب الفحص من المركز — التحويل لـ MFM هو الإجراء الصحيح، والطلب والموافقة من الجهة المختصة.</li></ul>`)}
  ${dets("🩹 نزيف ما بعد الولادة (PPH)",`<ul><li>أولي: ≥500 مل بعد طبيعية أو ≥1000 مل بعد قيصرية خلال 24 ساعة. شديد/كبير: &gt;1500 مل.</li><li>ثانوي: نزيف غزير من 24 ساعة حتى 12 أسبوع — أسبابه: التهاب الرحم، بقايا مشيمة، ضعف انقباض مكان المشيمة.</li><li>مؤشر الصدمة &gt;0.9 = تدخل عاجل. الأسباب ${L("4T: Tone, Trauma, Tissue, Thrombin")}. ${L("Tranexamic acid 1 g IV")} مبكراً.</li><li>في المركز: ABC، وريد كبير، اتصال 997 وتحويل طوارئ، وتوثيق الوقت و${L("SBAR")}.</li></ul>`)}
  ${dets("🏷️ الأكواد ونصائح المطالبات",`<table class="dt"><tr><th>Code</th><th>Description</th><th>متى</th></tr>${OBCODES.map(c=>`<tr><td dir="ltr"><b>${c[0]}</b></td><td dir="ltr" style="text-align:left">${c[1]}</td><td>${c[2]}</td></tr>`).join("")}</table>
-  <ul style="margin-top:10px"><li>اربط كل بند بكود الحمل المناسب: OGTT وفحوص الحجز والأشعة الروتينية مع ${L("Z34.-")} أو ${L("Z35.-")}، والمضاعفات بكود الفصل O.</li><li>الكود عالي الخطورة يحتاج عامل خطورة <b>موثّق</b> في الملف — بدونه يُرفض.</li><li>الخدمات الزائدة عن الجدول الروتيني (أشعة نمو متكررة، دوبلر) تحتاج مبرر سريري مرتبط بالدليل، وقد تحتاج موافقة مسبقة حسب الوثيقة.</li><li>راجع الكود في رقيم قبل الحفظ؛ ICD-10-AM قد يطلب ترميز إضافي (مثل مدة الحمل) حسب معايير الترميز المعتمدة.</li></ul>`)}
+  <ul style="margin-top:10px"><li>اربط كل بند بكود الحمل المناسب: OGTT وفحوص الحجز والأشعة الروتينية مع ${L("Z34.-")} أو ${L("Z35.-")}، والمضاعفات بكود الفصل O.</li><li>الكود عالي الخطورة يحتاج عامل خطورة <b>موثّق</b> في الملف — بدونه يُرفض.</li><li>الخدمات الزائدة عن الجدول الروتيني (أشعة نمو متكررة، دوبلر) تحتاج مبرر سريري مرتبط بالدليل، وقد تحتاج موافقة مسبقة حسب الوثيقة.</li><li>راجع الكود في رقيم قبل الحفظ؛ في ICD-10-AM أكواد الحمل تحتاج الخانة الخامسة (مثل O24.41 و O99.01 و Z35.51)، ويُضاف كود مدة الحمل O09.x حسب معايير الترميز الأسترالية.</li></ul>`)}
  <p class="sm" style="text-align:center">مصدر المحتوى: أدلة الصحة القابضة — ${L("MC0526_08 · HHC-OBS-HDP-001 · HHC-OBS-HRP-CPG-001 · MEWS v1.0 · OB US Protocol · GTP-CPM-001-2026 · PPH CPG")}</p>`;
  const g=$("guideBody");
  g.querySelectorAll("[data-rf]").forEach(c=>c.onchange=rfUpd);
