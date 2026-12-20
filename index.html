@@ -230,6 +230,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3f9fd}
  <div class="wave"></div>
  <div class="wrap">
   <div class="card" id="meCard"></div>
+  <a href="./journey.html" style="text-decoration:none;display:block"><div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px solid var(--ok);background:linear-gradient(135deg,#f1fbf6,#fff)"><div style="font-size:40px">🏥</div><div style="flex:1;min-width:220px"><h2 style="margin:0 0 4px">رحلة المريض المؤمَّن — المحاكاة الكاملة (جديد)</h2><div style="color:var(--grey);font-size:13.5px">10 مراجعين حقيقيين · الاستقبال ← التمريض ← الطبيب ← المحصّل · نفيس وشركات التأمين ترد على الموافقات · كل متدرب في محطة وظيفته</div></div><span class="btn ok">ابدأ ←</span></div></a>
   <div class="card">
    <h2>اختر الوضع</h2>
    <div class="modes">
@@ -252,7 +253,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3f9fd}
   </div>
   <p style="font-size:12px;color:var(--grey);text-align:center">جميع الأسماء وأرقام الهوية وشركات التأمين والأسعار في المحاكي وهمية لأغراض التدريب فقط.</p>
  </div>
- <div class="foot">AK</div>
+ <div class="foot" style="font-size:11.5px;color:#7a5600">⚖️ © جميع حقوق الملكية الفكرية وفكرة وطريقة هذه المحاكاة محفوظة لـ د. أنمار عصام قطان ود. أحمد خوندنه، ويُمنع نسخها أو إعادة إنتاجها أو استخدامها دون إذن كتابي.</div>
 </div>
 
 <!-- REGISTER -->
@@ -265,7 +266,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3f9fd}
     <div class="fld"><label>الاسم الرباعي *</label><div class="micwrap"><input class="in" id="rName" autocomplete="name"><button class="mic" data-mic="rName" title="إملاء صوتي">🎤</button></div></div>
     <div class="fld"><label>رقم الهوية / الإقامة *</label><input class="in" id="rNid" inputmode="numeric" maxlength="10" placeholder="10 أرقام" style="direction:ltr;text-align:right"></div>
     <div class="fld"><label>المركز الصحي *</label><div class="micwrap"><input class="in" id="rCenter"><button class="mic" data-mic="rCenter" title="إملاء صوتي">🎤</button></div></div>
-    <div class="fld"><label>الوظيفة *</label><select class="in" id="rJob"><option value="">— اختر —</option><option>استقبال وتسجيل</option><option>تمريض</option><option>طبيب</option><option>موظف ضمان صحي</option><option>مدير مركز</option><option>أخرى</option></select></div>
+    <div class="fld"><label>الوظيفة *</label><select class="in" id="rJob"><option value="">— اختر —</option><option>استقبال وتسجيل</option><option>تمريض</option><option>طبيب</option><option>محصّل</option><option>موظف ضمان صحي</option><option>مدير مركز</option><option>أخرى</option></select></div>
     <div class="fld"><label>الإيميل الوزاري *</label><input class="in" id="rEmail" type="email" inputmode="email" placeholder="name@moh.gov.sa" style="direction:ltr;text-align:right" autocomplete="email"></div>
     <div class="fld"><label>رقم الجوال (واتساب) *</label><input class="in" id="rMob" inputmode="tel" maxlength="10" placeholder="05XXXXXXXX" style="direction:ltr;text-align:right"></div>
    </div>
@@ -952,7 +953,7 @@ function finish(){
  $("rHome").onclick=()=>{$("rov").classList.add("hidden");goHome()};
 }
 function show(v){["vGate","vHome","vReg","vSign","vSim","vDash","vGuide"].forEach(x=>$(x).classList.toggle("hidden",x!==v));window.scrollTo(0,0)}
-function goHome(){ST.tok=Math.random();try{speechSynthesis.cancel()}catch(_){}renderHome();show("vHome")}
+function goHome(){if(location.hash==="#reg"){window.__fromJ=true;history.replaceState(null,"",location.pathname);setTimeout(openReg,0)}ST.tok=Math.random();try{speechSynthesis.cancel()}catch(_){}renderHome();show("vHome")}
 function setMode(m){MODE=m;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("on",b.dataset.mode===m))}
 function renderHome(){
  renderMe();const req=ME?reqOf(ME.job):[];
@@ -964,12 +965,14 @@ function renderHome(){
 /* ================= trainee, results & sync (Supabase RPC, offline queue) ================= */
 const SB_URL="https://hnboiglmjxpyjfptremi.supabase.co",SB_KEY="sb_publishable_bxGXAMWgEu_R21tOb4Uzlw_iitA3i8y";
 const TR_HASH="92a5b302a126f8c48a8aaa5ba4e34037a3f16209ea651a353d03d30d2f564700";
-const REQ={"استقبال وتسجيل":["reg-new","reg-ins","reg-exp","reg-net","reg-pin"],"تمريض":["nurse","reg-ins"],"طبيب":["doc","pa","nurse"],"موظف ضمان صحي":["reg-ins","reg-exp","reg-net","reg-pin","pa","claims"]};
+const REQ={"استقبال وتسجيل":["J-reg-c1","J-reg-c3","J-reg-c4","J-reg-c6"],"تمريض":["J-nurse-c1","J-nurse-c2","J-nurse-c5","J-nurse-c8"],"طبيب":["J-doc-c5","J-doc-c8","J-doc-c9","J-doc-c10"],"محصّل":["J-cash-c3","J-cash-c4","J-cash-c9","J-cash-c10"],"موظف ضمان صحي":["J-cash-c3","J-cash-c4","J-cash-c9","J-cash-c10"]};
+const JMGR=["J-reg-c3","J-nurse-c5","J-doc-c9","J-cash-c10"];
 const SKILL={"reg-new":"تسجيل مريض جديد وإنشاء الزيارة وتحديد جهة الدفع الحكومية","reg-ins":"إضافة التأمين والتحقق من الأهلية وإصدار فاتورة آجلة","reg-exp":"التعامل مع وثيقة تأمين منتهية","reg-net":"التعامل مع منشأة خارج شبكة الوثيقة","reg-pin":"معالجة خطأ تعذّر جلب رقم العضو","nurse":"توثيق الفرز والعلامات الحيوية ومستوى CTAS","doc":"التوثيق السريري والترميز ICD-10-AM وربط الطلبات","pa":"طلب الموافقة المسبقة ومتابعتها وربطها بالطلب","claims":"فحص المطالبات قبل الرفع ومعالجة الرفض وإعادة الرفع"};
 Object.assign(SKILL,{"ob-book":"زيارة الحجز الأولى للحامل: التصنيف وZ34 وفحوص الحجز","ob-risk":"تصنيف خطورة الحمل (أخضر/كهرماني/أحمر) ووصف الأسبرين","ob-htn":"ارتفاع الضغط في الحمل: الترميز والفحوص والإحالة العاجلة","ob-pa":"الموافقة المسبقة لأشعة النمو والدوبلر","ob-mews":"حساب MEWS ومؤشر الصدمة والتصعيد في نزيف ما بعد الولادة","ob-claim":"مطالبات الحمل: ربط التشخيص وإعادة رفع المرفوض"});
+(()=>{const JT={"c1": "طفل 3 سنوات — التهاب اللوزتين", "c2": "طفلة 9 سنوات — ربو", "c3": "رجل 25 سنة — تأمين منتهي (دفع ذاتي)", "c4": "رجل 42 سنة — فحص مبكر", "c5": "رجل 66 سنة — سكري وضغط", "c6": "امرأة 38 سنة — فحص مبكر وسمنة", "c7": "امرأة 52 سنة — ضغط ودهون وماموجرام", "c8": "حامل — أول زيارة متابعة حمل", "c9": "امرأة 34 سنة — نقص فيتامين د", "c10": "امرأة 29 سنة — تساقط الشعر"},ST={"reg": "الاستقبال والأهلية", "nurse": "التمريض والفرز (ESI/CTAS)", "doc": "الطبيب: التوثيق والترميز والموافقات", "cash": "المحصّل: الفاتورة وملف الإكسل"};Object.keys(ST).forEach(s=>Object.keys(JT).forEach(c=>{SKILL["J-"+s+"-"+c]=ST[s]+" · "+JT[c]}))})();
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
 let ME=ls.get("mkh_sim_me",null);if(ME&&!ME.email){ME.tid=null}
-const reqOf=j=>REQ[j]||SC.map(x=>x.id);
+const reqOf=j=>REQ[j]||JMGR;
 async function rpc(fn,args){const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
 function localRecs(){return ls.get("mkh_rcm_sim_v1",[])}
 function saveRec(r){const a=localRecs();a.push(r);ls.set("mkh_rcm_sim_v1",a);const q=ls.get("mkh_sim_q",[]);q.push(r);ls.set("mkh_sim_q",q);flush()}
@@ -997,11 +1000,11 @@ function saveReg(){
  const v={name:$("rName").value.trim().replace(/\s+/g," "),nid:$("rNid").value.trim(),center:$("rCenter").value.trim(),job:$("rJob").value,mob:$("rMob").value.trim(),email:$("rEmail").value.trim().toLowerCase()};
  const err=v.name.split(" ").length<3?"اكتب الاسم الثلاثي أو الرباعي":!/^[12]\d{9}$/.test(v.nid)?"رقم الهوية لازم 10 أرقام ويبدأ بـ 1 أو 2":v.center.length<2?"اكتب اسم المركز":!v.job?"اختر الوظيفة":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)?"اكتب الإيميل الوزاري بشكل صحيح":!/^05\d{8}$/.test(v.mob)?"رقم الجوال بصيغة 05XXXXXXXX":"";
  if(err){$("rErr").textContent=err;$("rErr").classList.remove("hidden");return}
- if(ME&&ME.nid===v.nid)v.tid=ME.tid;ME=v;ls.set("mkh_sim_me",ME);flush().then(()=>{if(ME.tid)rpc("rcm_sim_register",{p_name:ME.name,p_nid:ME.nid,p_center:ME.center,p_job:ME.job,p_mobile:ME.mob||"",p_email:ME.email||""}).catch(()=>{})});goHome();
+ if(ME&&ME.nid===v.nid)v.tid=ME.tid;ME=v;ls.set("mkh_sim_me",ME);flush().then(()=>{if(ME.tid)rpc("rcm_sim_register",{p_name:ME.name,p_nid:ME.nid,p_center:ME.center,p_job:ME.job,p_mobile:ME.mob||"",p_email:ME.email||""}).catch(()=>{})});if(window.__fromJ){location.href="./journey.html";return}goHome();
 }
 function openSign(){
  const pr=progress(),signed=ls.get("mkh_sim_sign_"+ME.nid,null);
- const rows=pr.req.map(id=>{const sc=SC.find(x=>x.id===id);return `<tr><td>${sc.ic} ${e(SKILL[id])}</td><td><span class="pill ok">${bestTest(id)}</span></td></tr>`}).join("");
+ const rows=pr.req.map(id=>{const sc=SC.find(x=>x.id===id);return `<tr><td>${sc?sc.ic:"✅"} ${e(SKILL[id]||id)}</td><td><span class="pill ok">${bestTest(id)}</span></td></tr>`}).join("");
  const today=new Date().toLocaleDateString("ar-SA-u-ca-gregory",{dateStyle:"long"});
  $("signBody").innerHTML=`<div class="sheet" id="printArea">
   <div style="display:flex;justify-content:center;gap:10px;margin-bottom:6px"><img src="${document.querySelector('.logos img.hh').src}" style="height:58px"><img src="${document.querySelectorAll('.logos img')[1].src}" style="height:58px"><img src="${document.querySelectorAll('.logos img')[2].src}" style="height:58px"></div>
