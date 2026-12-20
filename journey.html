@@ -263,9 +263,9 @@ const CASES=[
  pmh:"Medically free",allergy:"No Known Drug Allergies",
  dxOk:["J06.9"],dxSec:[],must:["PART"],rec:[],
  alerts:["تأمينه منتهي وهو سعودي: جهة الدفع SAUDI GOVERNMENT (FREE) — لا تُرسل موافقات لشركة التأمين، والمريض ما يدفع شيء."]},
-{id:"c4",ic:"👨",t:"رجل 42 سنة — فحص مبكر (سكر · ضغط · دهون)",sex:"M",age:42,dob:"1984-04-11",nAr:"عمران أحمد خان",nEn:"IMRAN AHMED KHAN",idT:"Iqama",idN:"2398826153",nat:"PAKISTAN",ptype:"Non-Hajj Local Patient",mob:"0532261904",
- mds:{lang:"اردو",rel:"الإسلام",mar:"متزوج",occ:"موظف قطاع خاص",edu:"جامعي",emp:"يعمل",elg:"قطاع خاص"},
- says:["السلام عليكم، أبغى أسوي فحص شامل.","هذي إقامتي، وتأميني ميدغلف من الشركة.","متزوج، أشتغل في شركة خاصة، جامعي، لغتي أردو. الجوال 0532261904."],
+{id:"c4",ic:"👨",t:"رجل 42 سنة (برماوي) — فحص مبكر (سكر · ضغط · دهون)",sex:"M",age:42,dob:"1984-04-11",nAr:"عمران محمد نور عبدالله",nEn:"IMRAN MOHAMMED NOOR ABDULLAH",idT:"Iqama",idN:"2398826153",nat:"MYANMAR",govElig:true,comm:"الجالية البرماوية — له أهلية علاج حكومي",ptype:"Non-Hajj Local Patient",mob:"0532261904",
+ mds:{lang:"عربي",rel:"الإسلام",mar:"متزوج",occ:"موظف قطاع خاص",edu:"جامعي",emp:"يعمل",elg:"قطاع حكومي"},
+ says:["السلام عليكم، أبغى أسوي فحص شامل.","هذي إقامتي، أنا من الجالية البرماوية وعندي أهلية علاج، وكمان عندي تأمين ميدغلف من الشركة.","متزوج، أشتغل في شركة خاصة، جامعي. الجوال 0532261904."],
  ins:{k:"mdg",agr:1,mem:"MG-4192057",pol:"MG-POL-18902",cls:"Class A",from:"2026-07-01",to:"2027-06-30",elig:"ok"},saudi:false,
  clinic:"Community Screening Clinic",vtype:"New Visit",
  vit:{ht:174,wt:92,temp:36.8,sbp:136,dbp:86,pr:80,rr:15,spo2:98,rbs:118},smoke:"Current smoker",dis:"None",act:"Sedentary",pain:0,arr:"Walk-in",esi:5,ctas:5,phq:[0,0],gad:[0,1],
@@ -371,7 +371,8 @@ const dmy=iso=>iso?iso.split("-").reverse().join("-"):"";
 const normDate=v=>{v=String(v||"").trim().replace(/[\/.]/g,"-");let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;m=v.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);if(m)return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;return v};
 const money=n=>(Math.round(n*100)/100).toFixed(2);
 const rnd=n=>Math.floor(Math.random()*n);
-const PK=c=>c.ins.elig==="expired"?(c.saudi?"gov":"self"):"ins";
+const GE=c=>c.saudi||c.govElig;
+const PK=c=>c.ins.elig==="expired"?(GE(c)?"gov":"self"):"ins";
 const PNAME=c=>({gov:GOVP,self:"Self Pay",ins:INSURERS[c.ins.k].n})[PK(c)];
 const PAGR=c=>({gov:"Saudi Agreement (Free)",self:"Self Pay Agreement - CASH",ins:agrOf(c.ins.k)[c.ins.agr]})[PK(c)];
 const nowStr=()=>{const d=new Date(),p=x=>String(x).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
@@ -397,7 +398,7 @@ function goHome(){
  <div class="card"><h2>محطتك</h2>${al.length===1?`<p style="margin:-6px 0 10px;color:var(--grey);font-size:13px">حسب وظيفتك تتدرب في محطة واحدة، والمحطات اللي قبلها تجيك مكتملة.</p>`:""}
   <div class="stgrid">${al.map(s=>`<button class="stb ${s===STN?"on":""}" data-st="${s}"><div class="i">${s==="all"?"🔁":STATIONS[s].ic}</div><b>${s==="all"?"الرحلة كاملة":STATIONS[s].t}</b><span style="font-size:12px;color:var(--grey)">${s==="all"?"استقبال ← تمريض ← طبيب ← محصّل":STATIONS[s].role}</span></button>`).join("")}</div></div>
  <div class="card"><h2>الوضع</h2><div class="modes"><button class="mode ${MODE==="practice"?"on":""}" data-mode="practice"><b>✋ تدريب مع مساعدة</b><span>الخطوة التالية تظهر لك، وزر «ساعدني» متاح</span></button><button class="mode ${MODE==="test"?"on":""}" data-mode="test"><b>📝 اختبار</b><span>بدون تلميحات · الدرجة من 100 · النجاح 80</span></button></div></div>
- <div class="card"><h2>المراجعين اليوم (10 حالات)</h2><div class="cgrid">${CASES.map(c=>{const k=STN==="all"?null:`J-${STN}-${c.id}`;const b=k?best(k):-1;return `<button class="cs" data-case="${c.id}"><div class="i">${c.ic}</div><b>${e(c.t)}</b><div style="font-size:12.5px;color:var(--grey)">${e(c.nAr)} · ${c.saudi?"سعودي":"غير سعودي"} · ${e(INSURERS[c.ins.k].s)}</div><div class="m">${b>=0?`<span class="pill ${b>=80?"ok":"bad"}">أفضل درجة ${b}</span>`:""}${PK(c)!=="ins"?'<span class="pill warn">تأمين منتهي</span>':""}${c.trap||c.dup?'<span class="pill">فيها رفض</span>':""}</div></button>`}).join("")}</div></div>
+ <div class="card"><h2>المراجعين اليوم (10 حالات)</h2><div class="cgrid">${CASES.map(c=>{const k=STN==="all"?null:`J-${STN}-${c.id}`;const b=k?best(k):-1;return `<button class="cs" data-case="${c.id}"><div class="i">${c.ic}</div><b>${e(c.t)}</b><div style="font-size:12.5px;color:var(--grey)">${e(c.nAr)} · ${c.saudi?"سعودي":c.govElig?"برماوي (أهلية حكومية)":"غير سعودي"} · ${e(INSURERS[c.ins.k].s)}</div><div class="m">${b>=0?`<span class="pill ${b>=80?"ok":"bad"}">أفضل درجة ${b}</span>`:""}${PK(c)!=="ins"?'<span class="pill warn">تأمين منتهي</span>':""}${c.trap||c.dup?'<span class="pill">فيها رفض</span>':""}</div></button>`}).join("")}</div></div>
  <div class="card" style="font-size:13px;color:var(--grey)">🔒 كل الأسماء وأرقام الهوية والوثائق في المحاكاة وهمية لأغراض التدريب. ردود شركات التأمين ونفيس هنا فورية للتدريب، وفي الواقع الرد خلال ساعة كحد أقصى ويلزم الطبيب متابعته.</div>`;
  document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{STN=b.dataset.st;goHome()});
  document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;ls.set("mkh_j_mode",MODE);goHome()});
@@ -457,7 +458,7 @@ function renderPP(){
   <div class="r"><span>الاسم</span><span class="v">${e(c.nEn)}</span></div>
   <div class="r"><span>رقم ${c.idT==="Iqama"?"الإقامة":"الهوية"}</span><span><span class="v">${c.idN}</span> <button class="cp" data-cp="${c.idN}">نسخ</button></span></div>
   <div class="r"><span>تاريخ الميلاد</span><span><span class="v">${dmy(c.dob)}</span> <button class="cp" data-cp="${dmy(c.dob)}">نسخ</button></span></div>
-  <div class="r"><span>الجنسية</span><span class="v">${e(c.nat)}</span></div></div>`;
+  <div class="r"><span>الجنسية</span><span class="v">${e(c.nat)}</span></div>${c.comm?`<div style="margin-top:4px;color:#0f6b46;font-weight:700">⭐ ${e(c.comm)}</div>`:""}</div>`;
   if(R.reg.eligShown&&c.ins.elig==="expired")h+=`<div class="bub">🗣️ ${c.saudi?"خلص التأمين؟! طيب أنا سعودي، أتعالج على الحكومة عادي.":"خلص التأمين؟! طيب ما عليه، أدفع كاش."}</div>`;
  }
  if(s==="nurse"){const v=c.vit;
@@ -487,7 +488,7 @@ function prevAlerts(){const c=R.c,a=[];
  return [...a,...(c.alerts||[])];
 }
 function hintList(){const s=R.st,c=R.c;
- if(s==="reg"){const r=R.reg,st=r.step;return [["ابحث بـ ID PORTAL: نوع الهوية + الرقم + تاريخ الميلاد",st!=="search",st==="search"],["اختر نوع المريض وتأكد من الجوال",st!=="search"&&!!r.ptype&&!!r.mob,st==="demo"],["عبّئ التفاصيل الإضافية (MDS) من كلام المراجع",st==="visit",st==="demo"],["اختر Agreement لشركة التأمين ← يظهر اسم الـ TPA",r.payers[0]&&!!r.payers[0].agr,st==="demo"],["اضغط CHECK ELIGIBILITY",!!r.eligDone,st==="demo"],[c.ins.elig==="expired"?(c.saudi?"غير مؤهل وسعودي: احذف التأمين وأضف SAUDI GOVERNMENT (FREE) أولوية 1":"غير مؤهل وغير سعودي: احذف التأمين وأضف Self Pay"):c.saudi?"أضف SAUDI GOVERNMENT (FREE) أولوية 2 مع الاتفاقية":"غير سعودي: لا تضف الحكومة المجانية",st==="visit",st==="demo"],["احفظ التسجيل ثم اختر العيادة ونوع الزيارة واحفظ الزيارة",false,st==="visit"]]}
+ if(s==="reg"){const r=R.reg,st=r.step;return [["ابحث بـ ID PORTAL: نوع الهوية + الرقم + تاريخ الميلاد",st!=="search",st==="search"],["اختر نوع المريض وتأكد من الجوال",st!=="search"&&!!r.ptype&&!!r.mob,st==="demo"],["عبّئ التفاصيل الإضافية (MDS) من كلام المراجع",st==="visit",st==="demo"],["اختر Agreement لشركة التأمين ← يظهر اسم الـ TPA",r.payers[0]&&!!r.payers[0].agr,st==="demo"],["اضغط CHECK ELIGIBILITY",!!r.eligDone,st==="demo"],[c.ins.elig==="expired"?(GE(c)?"غير مؤهل وله أهلية حكومية: احذف التأمين وأضف SAUDI GOVERNMENT (FREE) أولوية 1":"غير مؤهل وغير سعودي: احذف التأمين وأضف Self Pay"):GE(c)?"أضف SAUDI GOVERNMENT (FREE) أولوية 2 مع الاتفاقية":"غير سعودي: لا تضف الحكومة المجانية",st==="visit",st==="demo"],["احفظ التسجيل ثم اختر العيادة ونوع الزيارة واحفظ الزيارة",false,st==="visit"]]}
  if(s==="nurse"){const st=R.nurse.step;return [["افتح المريض من OPD Worklist ثم Triage",st!=="list",st==="list"],["انقل قراءات الأجهزة "+(c.age<6?"(تحت 6 سنوات: بدون ضغط وسكر)":"+ RBS"),st==="assess",st==="triage"],["التدخين والإعاقة والنشاط والألم",st==="assess",st==="triage"],["ESI Level + الفرز الكندي CTAS + طريقة الوصول",st==="assess",st==="triage"],[c.age>=12?"تقييم الاكتئاب والقلق"+(c.fall?" + خطر السقوط":""):"احفظ وحوّل للطبيب",false,st==="assess"]]}
  if(s==="doc"){const d=R.doc,st=d.step;const sent=d.orders.length&&d.orders.every(o=>o.st!=="new");return [["افتح المريض واضغط Start Consultation",!!d.started,st==="list"||!d.started],["الشكوى + القصة المرضية مع المدة",!!(d.f.cc&&d.f.hpi),d.started],["التاريخ المرضي + الحساسية + الفحص السريري",!!(d.f.pmh&&d.f.pe&&d.f.allergy),d.started],["ICD-10: تشخيص رئيسي مرض وليس عرض",d.icd.some(x=>x.p),d.started],["Plan of Care: الأهداف والتدخلات",!!(d.poc.goals&&d.poc.iv.length),d.started],["الطلبات مربوطة بالتشخيص ← أرسل الموافقات"+(PK(c)==="gov"?" (الحكومة المجانية: لا تلزم)":PK(c)==="self"?" (دفع ذاتي: لا تلزم)":""),!!sent,d.started],["رد على أي رفض بالضرورة الطبية أو ألغِ الطلب",sent&&!d.orders.some(o=>["rej","err"].includes(o.st)),d.started],["Close Consultation ثم Discharge",!!d.closed,d.started]]}
  if(s==="cash"){const st=R.cash.step;return [["افتح الزيارة من Billing Worklist",st!=="list",st==="list"],["حدد البنود اللي تنفوتر (الموافق عليها فقط)",!!R.cash.inv,st==="inv"],["احسب نسبة التحمل 20% بحد أعلى 75 ريال واحصّلها",!!R.cash.inv,st==="inv"],["أصدر الفاتورة ثم انسخها لملف الإكسل",!!R.cash.xl,st==="inv"]]}
@@ -575,8 +576,8 @@ function regSave(){const c=R.c,r=R.reg;const errs=[],bad=[],why=[];
  if(c.ins.elig==="expired"){
   if(ins&&ins.elig!=="no"){why.push("لازم تتحقق من الأهلية أولاً (CHECK ELIGIBILITY)");pen("r_noelig",6,"التحقق من الأهلية قبل الحفظ.")}
   else if(ins){why.push("التأمين غير مؤهل (منتهي): احذفه من جهات الدفع");pen("r_keepins",6,"الوثيقة المنتهية ما تبقى جهة دفع.")}
-  if(c.saudi){
-   if(!gov){why.push("المراجع سعودي وتأمينه منتهي: أضف SAUDI GOVERNMENT (FREE) — Saudi Agreement (Free)");pen("r_govexp",8,"السعودي غير المؤهل تأمينياً: جهة الدفع الحكومة المجانية.")}
+  if(GE(c)){
+   if(!gov){why.push("المراجع سعودي/له أهلية علاج حكومي وتأمينه منتهي: أضف SAUDI GOVERNMENT (FREE) — Saudi Agreement (Free)");pen("r_govexp",8,"السعودي غير المؤهل تأمينياً: جهة الدفع الحكومة المجانية.")}
    else if(!ins&&r.payers[0]!==gov){why.push("SAUDI GOVERNMENT (FREE) لازم يكون الأولوية الأولى (Rank 1)");pen("r_govrank",3,"بعد حذف التأمين المنتهي: الحكومة أولوية 1.")}
    if(self){why.push("السعودي ما يتحول دفع ذاتي — جهة الدفع الحكومة المجانية");pen("r_selfsa",6,"السعودي غير المؤهل: الحكومة المجانية وليس Self Pay.")}
   }else{
@@ -591,8 +592,8 @@ function regSave(){const c=R.c,r=R.reg;const errs=[],bad=[],why=[];
    if(ins.elig!=="ok"){why.push("لازم تضغط CHECK ELIGIBILITY وتطلع النتيجة Eligible قبل الحفظ");pen("r_noelig",6,"التحقق من الأهلية إلزامي قبل الحفظ.")}
    if(r.payers[0]!==ins){why.push("شركة التأمين لازم تكون الأولوية الأولى (Rank 1)");pen("r_rank",5,"الأولوية لشركة التأمين ثم الحكومة.")}
   }
-  if(c.saudi&&!gov){why.push("مريض سعودي: أضف SAUDI GOVERNMENT (FREE) — Saudi Agreement (Free) كأولوية 2");pen("r_gov",6,"السعودي المؤمّن: التأمين أولوية 1 والحكومة أولوية 2.")}
-  if(!c.saudi&&gov){why.push("غير السعودي لا يُضاف له SAUDI GOVERNMENT (FREE)");pen("r_govns",6,"الحكومة المجانية للسعودي فقط.")}
+  if(GE(c)&&!gov){why.push(c.saudi?"مريض سعودي: أضف SAUDI GOVERNMENT (FREE) — Saudi Agreement (Free) كأولوية 2":"المراجع من الجالية البرماوية وله أهلية علاج: أضف SAUDI GOVERNMENT (FREE) كأولوية 2 بعد التأمين");pen("r_gov",6,"المؤمّن اللي له أهلية علاج حكومي (سعودي أو برماوي): التأمين أولوية 1 والحكومة أولوية 2.")}
+  if(!GE(c)&&gov){why.push("غير السعودي لا يُضاف له SAUDI GOVERNMENT (FREE)");pen("r_govns",6,"الحكومة المجانية للسعودي فقط.")}
   if(self){why.push("المريض مؤهل: لا تضف Self Pay");pen("r_selfx",5,"المؤهل تأمينياً ما يتحول دفع ذاتي.")}
  }
  if(why.length){r.err=sysmsg("bad","تنبيه: البيانات غير صحيحة — صحّحها ثم احفظ",why);renderWork();return}
