@@ -124,7 +124,7 @@ h2{color:var(--navy);font-size:18px;margin:2px 0 12px}h3{color:var(--navy2);font
 const TODAY="2026-12-21";
 const IDTYPES=["National ID","Iqama","Passport Details","Border Number","GCC ID","GCC Passport No","Visa Number - Hajj","Hajj - Border No","Hajj - Passport No","Hajj - GCC Passport No","Hajj - Union Number","Hajj - GCC Number"];
 const IDTYPES_AR={"National ID":"الهوية الوطنية","Iqama":"الإقامة","Passport Details":"جواز السفر","Border Number":"رقم الحدود","GCC ID":"هوية خليجية","GCC Passport No":"جواز خليجي","Visa Number - Hajj":"رقم تأشيرة الحج","Hajj - Border No":"حاج - رقم الحدود","Hajj - Passport No":"حاج - جواز السفر","Hajj - GCC Passport No":"حاج - جواز خليجي","Hajj - Union Number":"حاج - رقم الاتحاد","Hajj - GCC Number":"حاج - رقم خليجي"};
-const PTYPES=["Non-Hajj Local Patient","Hajj Patient"];
+const PTYPES=["Non-Hajj Local Patient","Non-Hajj Worker Patient","Non Hajj - Resident Patient","Non Hajj - Non-Resident Patient","Hajj Local Patient","Resident Hajj Patient","Non-Resident Hajj Patient","Umrah Patient","Umrah - Resident Patient","Umrah - Non-Resident Patient","Hajj - Non - Resident Patient","Hajj - Non -Resident - GCC Patient"];
 const MDS={
  lang:{l:"اللغة المفضلة",o:["عربي","English","اردو","Tagalog","بنغالي","إندونيسي","أخرى"],rq:false},
  rel:{l:"الديانة",o:["الإسلام","المسيحية","الهندوسية","البوذية","أخرى","غير معروف"],rq:true},
@@ -226,7 +226,7 @@ const KW={ /* مجموعات كلمات لفحص رد الطبيب على الر
 };
 /* ====== الحالات العشر ====== */
 const CASES=[
-{id:"c1",ic:"🧒",t:"طفل 3 سنوات — التهاب اللوزتين",sex:"M",age:3,dob:"2023-09-14",nAr:"يوسف أحمد محمود عبدالعزيز",nEn:"YOUSEF AHMED MAHMOUD ABDELAZIZ",idT:"Iqama",idN:"2519384726",nat:"EGYPT",ptype:"Non-Hajj Local Patient",mob:"0551234870",
+{id:"c1",ic:"🧒",t:"طفل 3 سنوات — التهاب اللوزتين",sex:"M",age:3,dob:"2023-09-14",nAr:"يوسف أحمد محمود عبدالعزيز",nEn:"YOUSEF AHMED MAHMOUD ABDELAZIZ",idT:"Iqama",idN:"2519384726",nat:"EGYPT",ptype:"Non Hajj - Resident Patient",mob:"0551234870",
  mds:{lang:"عربي",rel:"الإسلام",mar:"أعزب",occ:"لا يعمل",edu:"دون سن الدراسة",emp:"طفل",elg:"قطاع خاص"},
  says:["السلام عليكم، ولدي يوسف تعبان عنده حرارة.","هذي إقامته، وعنده تأمين بوبا من شغل أبوه.","هو طفل ما يدرس للحين، عمره 3 سنين. ورقمي 0551234870."],
  ins:{k:"bupa",agr:1,mem:"37068294",pol:"501533030",cls:"Class B",from:"2026-03-01",to:"2027-02-28",elig:"ok"},saudi:false,
@@ -264,7 +264,7 @@ const CASES=[
  pmh:"Medically free",allergy:"No Known Drug Allergies",
  dxOk:["J06.9"],dxSec:[],must:["PART"],rec:[],
  alerts:["تأمينه منتهي وهو سعودي: جهة الدفع SAUDI GOVERNMENT (FREE) — لا تُرسل موافقات لشركة التأمين، والمريض ما يدفع شيء."]},
-{id:"c4",ic:"👨",t:"رجل 42 سنة (برماوي) — فحص مبكر (سكر · ضغط · دهون)",sex:"M",age:42,dob:"1984-04-11",nAr:"عمران محمد نور عبدالله",nEn:"IMRAN MOHAMMED NOOR ABDULLAH",idT:"Iqama",idN:"2398826153",nat:"MYANMAR",govElig:true,govAgr:"W0027 · Elbaramawy (Free)",comm:"الجالية البرماوية — له أهلية علاج حكومي (Elbaramawy)",ptype:"Non-Hajj Local Patient",mob:"0532261904",
+{id:"c4",ic:"👨",t:"رجل 42 سنة (برماوي) — فحص مبكر (سكر · ضغط · دهون)",sex:"M",age:42,dob:"1984-04-11",nAr:"عمران محمد نور عبدالله",nEn:"IMRAN MOHAMMED NOOR ABDULLAH",idT:"Iqama",idN:"2398826153",nat:"MYANMAR",govElig:true,govAgr:"W0027 · Elbaramawy (Free)",comm:"الجالية البرماوية — له أهلية علاج حكومي (Elbaramawy)",ptype:"Non Hajj - Resident Patient",ptypeAlt:["Non-Hajj Worker Patient"],mob:"0532261904",
  mds:{lang:"عربي",rel:"الإسلام",mar:"متزوج",occ:"موظف قطاع خاص",edu:"جامعي",emp:"يعمل",elg:"قطاع حكومي"},
  says:["السلام عليكم، أبغى أسوي فحص شامل.","هذي إقامتي، أنا من الجالية البرماوية وعندي أهلية علاج، وكمان عندي تأمين ميدغلف من الشركة.","متزوج، أشتغل في شركة خاصة، جامعي. الجوال 0532261904."],
  ins:{k:"mdg",agr:1,mem:"MG-4192057",pol:"MG-POL-18902",cls:"Class A",from:"2026-07-01",to:"2027-06-30",elig:"ok"},saudi:false,
@@ -489,7 +489,7 @@ function prevAlerts(){const c=R.c,a=[];
  return [...a,...(c.alerts||[])];
 }
 function hintList(){const s=R.st,c=R.c;
- if(s==="reg"){const r=R.reg,st=r.step;return [["ابحث بـ ID PORTAL: نوع الهوية + الرقم + تاريخ الميلاد",st!=="search",st==="search"],["اختر نوع المريض وتأكد من الجوال",st!=="search"&&!!r.ptype&&!!r.mob,st==="demo"],["عبّئ التفاصيل الإضافية (MDS) من كلام المراجع",st==="visit",st==="demo"],["اختر Agreement لشركة التأمين ← يظهر اسم الـ TPA",r.payers[0]&&!!r.payers[0].agr,st==="demo"],["اضغط CHECK ELIGIBILITY",!!r.eligDone,st==="demo"],[c.ins.elig==="expired"?(GE(c)?"غير مؤهل وله أهلية حكومية: احذف التأمين وأضف SAUDI GOVERNMENT (FREE) أولوية 1":"غير مؤهل وغير سعودي: احذف التأمين وأضف Self Pay"):GE(c)?"أضف SAUDI GOVERNMENT (FREE) أولوية 2 مع الاتفاقية":"غير سعودي: لا تضف الحكومة المجانية",st==="visit",st==="demo"],["احفظ التسجيل ثم اختر العيادة ونوع الزيارة واحفظ الزيارة",false,st==="visit"]]}
+ if(s==="reg"){const r=R.reg,st=r.step;return [["ابحث بـ ID PORTAL: نوع الهوية + الرقم + تاريخ الميلاد",st!=="search",st==="search"],["اختر نوع المريض (سعودي محلي / مقيم / حاج / معتمر) وتأكد من الجوال",st!=="search"&&!!r.ptype&&!!r.mob,st==="demo"],["عبّئ التفاصيل الإضافية (MDS) من كلام المراجع",st==="visit",st==="demo"],["اختر Agreement لشركة التأمين ← يظهر اسم الـ TPA",r.payers[0]&&!!r.payers[0].agr,st==="demo"],["اضغط CHECK ELIGIBILITY",!!r.eligDone,st==="demo"],[c.ins.elig==="expired"?(GE(c)?"غير مؤهل وله أهلية حكومية: احذف التأمين وأضف SAUDI GOVERNMENT (FREE) أولوية 1":"غير مؤهل وغير سعودي: احذف التأمين وأضف Self Pay"):GE(c)?"أضف SAUDI GOVERNMENT (FREE) أولوية 2 مع الاتفاقية":"غير سعودي: لا تضف الحكومة المجانية",st==="visit",st==="demo"],["احفظ التسجيل ثم اختر العيادة ونوع الزيارة واحفظ الزيارة",false,st==="visit"]]}
  if(s==="nurse"){const st=R.nurse.step;return [["افتح المريض من OPD Worklist ثم Triage",st!=="list",st==="list"],["انقل قراءات الأجهزة "+(c.age<6?"(تحت 6 سنوات: بدون ضغط وسكر)":"+ RBS"),st==="assess",st==="triage"],["التدخين والإعاقة والنشاط والألم",st==="assess",st==="triage"],["ESI Level + الفرز الكندي CTAS + طريقة الوصول",st==="assess",st==="triage"],[c.age>=12?"تقييم الاكتئاب والقلق"+(c.fall?" + خطر السقوط":""):"احفظ وحوّل للطبيب",false,st==="assess"]]}
  if(s==="doc"){const d=R.doc,st=d.step;const sent=d.orders.length&&d.orders.every(o=>o.st!=="new");return [["افتح المريض واضغط Start Consultation",!!d.started,st==="list"||!d.started],["الشكوى + القصة المرضية مع المدة",!!(d.f.cc&&d.f.hpi),d.started],["التاريخ المرضي + الحساسية + الفحص السريري",!!(d.f.pmh&&d.f.pe&&d.f.allergy),d.started],["ICD-10: تشخيص رئيسي مرض وليس عرض",d.icd.some(x=>x.p),d.started],["Plan of Care: الأهداف والتدخلات",!!(d.poc.goals&&d.poc.iv.length),d.started],["الطلبات مربوطة بالتشخيص ← أرسل الموافقات"+(PK(c)==="gov"?" (الحكومة المجانية: لا تلزم)":PK(c)==="self"?" (دفع ذاتي: لا تلزم)":""),!!sent,d.started],["رد على أي رفض بالضرورة الطبية أو ألغِ الطلب",sent&&!d.orders.some(o=>["rej","err"].includes(o.st)),d.started],["Close Consultation ثم Discharge",!!d.closed,d.started]]}
  if(s==="cash"){const st=R.cash.step;return [["افتح الزيارة من Billing Worklist",st!=="list",st==="list"],["حدد البنود اللي تنفوتر (الموافق عليها فقط)",!!R.cash.inv,st==="inv"],["احسب نسبة التحمل 20% بحد أعلى 75 ريال واحصّلها",!!R.cash.inv,st==="inv"],["أصدر الفاتورة ثم انسخها لملف الإكسل",!!R.cash.xl,st==="inv"]]}
@@ -571,7 +571,7 @@ function regSave(){const c=R.c,r=R.reg;const errs=[],bad=[],why=[];
  const ins=r.payers.find(p=>p.ins),gov=r.payers.find(p=>p.name===GOVP),self=r.payers.find(p=>p.name===SELFP);
  r.payers.forEach((p,i)=>{if(!p.name)errs.push(`Payor rank ${i+1}: اختر جهة الدفع`);else if(!p.agr)errs.push(`Payor rank ${i+1}: Agreement is mandatory`)});
  if(errs.length){markErr(bad);r.err=sysmsg("bad","NPHIES / MDS: لا يمكن الحفظ — حقول إلزامية ناقصة",errs);pen("r_mand",4,"الحقول الإلزامية (MDS وجهة الدفع) لازم تكتمل قبل الحفظ.");renderWork();markErr(bad);return}
- if(r.ptype!==c.ptype){why.push("نوع المريض: "+c.ptype);pen("r_pt",3,"نوع المريض المحلي: Non-Hajj Local Patient.")}
+ if(r.ptype!==c.ptype&&!(c.ptypeAlt||[]).includes(r.ptype)){why.push("نوع المريض الصحيح: "+c.ptype);pen("r_pt",3,c.saudi?"السعودي المحلي: Non-Hajj Local Patient.":"المقيم غير السعودي (ليس حاج ولا معتمر): "+c.ptype+".")}
  if(r.mob!==c.mob){why.push("رقم الجوال غير مطابق لكلام المراجع");pen("r_mob",3,"اكتب رقم جوال المراجع كما قاله.")}
  Object.keys(MDS).forEach(k=>{if(r.mds[k]&&r.mds[k]!==c.mds[k]&&(MDS[k].rq||["lang","emp"].includes(k))){why.push(`${MDS[k].l}: الصحيح «${c.mds[k]}»`);pen("r_mds_"+k,3,`${MDS[k].l} من كلام المراجع: ${c.mds[k]}.`)}});
  if(c.ins.elig==="expired"){
