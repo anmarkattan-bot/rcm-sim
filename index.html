@@ -207,6 +207,89 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3f9fd}
 </style>
 </head>
 <body>
+<div id="mkhLock" dir="rtl" style="display:none;position:fixed;inset:0;z-index:9999;background:#eef3f9;align-items:center;justify-content:center;padding:20px">
+ <div style="background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(17,34,69,.18);padding:28px 22px;width:min(92vw,420px);text-align:center">
+  <div id="mkhLockIc" style="font-size:52px;line-height:1">🔒</div>
+  <h2 id="mkhLockT" style="color:#112245;margin:10px 0 6px;font-size:22px">المحاكي مقفل حالياً</h2>
+  <p id="mkhLockMsg" style="color:#5b6b82;margin:0 0 16px;font-size:15px;line-height:1.8"></p>
+  <button id="mkhLockB" type="button" style="background:none;border:1px solid #c9d5e3;border-radius:10px;padding:8px 16px;color:#16395e;font:inherit;font-size:13px;cursor:pointer">👤 دخول المدرّب</button>
+  <div id="mkhLockF" style="display:none;margin-top:6px">
+   <input id="mkhLockP" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="رمز المدرّب" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #c9d5e3;border-radius:10px;font:inherit;font-size:20px;text-align:center;letter-spacing:4px;direction:ltr">
+   <div id="mkhLockE" style="display:none;color:#b3261e;font-size:13px;margin-top:6px">رمز غير صحيح</div>
+   <button id="mkhLockGo" type="button" style="width:100%;margin-top:10px;background:#38a8e0;color:#fff;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700;font-size:16px;cursor:pointer">دخول</button>
+  </div>
+ </div>
+</div>
+<div id="mkhEye" dir="rtl" style="display:none;position:fixed;bottom:10px;left:10px;z-index:9998;background:#16395e;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;opacity:.92;pointer-events:none">👁 المدرّب يتابع شاشتك الآن</div>
+<div id="mkhNote" dir="rtl" style="display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9998;background:#fff8e1;border:2px solid #f0b429;color:#112245;border-radius:14px;padding:12px 16px;width:min(92vw,520px);box-sizing:border-box;box-shadow:0 8px 30px rgba(17,34,69,.25)"><div style="font-size:12px;color:#8a6a1a;margin-bottom:4px">💬 توجيه من المدرّب</div><div id="mkhNoteT" style="font-weight:700;font-size:16px;line-height:1.7"></div><div style="text-align:left;margin-top:8px"><button id="mkhNoteX" type="button" style="background:#16395e;color:#fff;border:0;border-radius:8px;padding:6px 18px;font:inherit;cursor:pointer">تم</button></div></div>
+<script>
+(function(){
+var U="https://hnboiglmjxpyjfptremi.supabase.co/rest/v1/rpc/",K="sb_publishable_bxGXAMWgEu_R21tOb4Uzlw_iitA3i8y";
+var A1="٠١٢٣٤٥٦٧٨٩",A2="۰۱۲۳۴۵۶۷۸۹";
+window.mkhDigits=function(v){return String(v==null?"":v).replace(/[٠-٩]/g,function(d){return A1.indexOf(d)}).replace(/[۰-۹]/g,function(d){return A2.indexOf(d)}).replace(/\D/g,"")};
+function call(fn,a,ms){var c=null,o={method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify(a||{})};
+ try{c=new AbortController();o.signal=c.signal;setTimeout(function(){c.abort()},ms||8000)}catch(_){}
+ return fetch(U+fn,o).then(function(r){return r.text().then(function(t){if(!r.ok)throw new Error(t);return t?JSON.parse(t):null})})}
+var $=function(i){return document.getElementById(i)},L=$("mkhLock");
+function tr(){try{return sessionStorage.getItem("mkh_tr_ok")==="1"}catch(_){return false}}
+function lock(on,g){
+ if(on){$("mkhLockIc").textContent="🔒";$("mkhLockT").textContent="المحاكي مقفل حالياً";$("mkhLockMsg").textContent="";$("mkhLockMsg").style.display="none";$("mkhLockB").style.display=$("mkhLockF").style.display==="none"?"":"none";L.style.display="flex"}
+ else L.style.display="none"}
+function apply(g){if(!g||typeof g.open!=="boolean")return;g={open:g.open};window.mkhGateState=g;try{localStorage.setItem("mkh_gate",JSON.stringify(g))}catch(_){}lock(!g.open&&!tr(),g)}
+function cached(){try{return JSON.parse(localStorage.getItem("mkh_gate")||"null")}catch(_){return null}}
+function check(){return call("rcm_sim_gate").then(apply).catch(function(){var c=window.mkhGateState||cached();if(c)apply(c);else L.style.display="none"})}
+var c0=cached();
+if(c0)apply(c0);
+else if(!tr()){$("mkhLockIc").textContent="⏳";$("mkhLockT").textContent="لحظة…";$("mkhLockMsg").style.display="";$("mkhLockMsg").textContent="جارٍ التحقق من حالة الرابط";$("mkhLockB").style.display="none";L.style.display="flex"}
+check();
+setInterval(check,120000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+$("mkhLockB").onclick=function(){$("mkhLockB").style.display="none";$("mkhLockF").style.display="";$("mkhLockP").focus()};
+function go(){var p=window.mkhDigits($("mkhLockP").value);if(!p)return;$("mkhLockGo").disabled=true;$("mkhLockE").style.display="none";
+ call("rcm_sim_trainer",{p_pin:p},20000).then(function(d){try{sessionStorage.setItem("mkh_tr_ok","1")}catch(_){}$("mkhLockP").value="";L.style.display="none";if(window.mkhAfterTrainer)window.mkhAfterTrainer(p,d)})
+ .catch(function(err){$("mkhLockE").textContent=String(err).indexOf("denied")>=0?"رمز غير صحيح":"تعذّر الاتصال، حاول مرة ثانية";$("mkhLockE").style.display=""})
+ .then(function(){$("mkhLockGo").disabled=false})}
+$("mkhLockGo").onclick=go;$("mkhLockP").onkeydown=function(ev){if(ev.key==="Enter")go()};
+window.mkhGate={check:check,apply:apply};
+/* ---- live view: the trainee page mirrors its screen only while the trainer is watching ---- */
+var GIF="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+var PG=(location.pathname.split("/").pop()||"index.html"),W=false,lastS="",lastNote=null,needCss=true,pt=null,busy=false;
+function me(){try{var m=JSON.parse(localStorage.getItem("mkh_sim_me")||"null");return m&&m.tid?m:null}catch(_){return null}}
+function hs(t){var h=5381,i;for(i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return h}
+function snap(){
+ var src=document.body,b=src.cloneNode(true),i,k,x,y,o;
+ var A=src.querySelectorAll("input,textarea,select"),B=b.querySelectorAll("input,textarea,select");
+ for(i=0;i<A.length&&i<B.length;i++){x=A[i];y=B[i];
+  if(x.tagName==="SELECT"){o=y.options;for(k=0;k<o.length;k++){if(k===x.selectedIndex)o[k].setAttribute("selected","");else o[k].removeAttribute("selected")}}
+  else if(x.tagName==="TEXTAREA")y.textContent=x.value;
+  else if(x.type==="checkbox"||x.type==="radio"){if(x.checked)y.setAttribute("checked","");else y.removeAttribute("checked")}
+  else if(x.type==="password"||x.type==="file")y.removeAttribute("value");
+  else y.setAttribute("value",x.value)}
+ A=src.querySelectorAll("img");B=b.querySelectorAll("img");
+ for(i=0;i<A.length&&i<B.length;i++){k=A[i].getAttribute("src")||"";if(k.length>3000){y=B[i];y.setAttribute("data-k",k.length+":"+k.slice(30,60));y.setAttribute("src",GIF);if(A[i].clientWidth){y.style.width=A[i].clientWidth+"px";y.style.height=A[i].clientHeight+"px"}}}
+ A=b.querySelectorAll("script,style,#mkhLock,#mkhEye,#mkhNote,.hidden");
+ for(i=0;i<A.length;i++)if(A[i].parentNode)A[i].parentNode.removeChild(A[i]);
+ return b.innerHTML}
+function css(){var t="",S=document.querySelectorAll("style"),i;for(i=0;i<S.length;i++)t+=S[i].textContent;return t.replace(/@font-face\s*\{[^}]*\}/g,"")}
+function push(){var m=me();if(!W||!m||busy)return;var h,meta;
+ try{h=snap()}catch(_){return}
+ meta={w:window.innerWidth,h:window.innerHeight,y:Math.round(window.scrollY||0),bc:document.body.className||"",pg:PG};
+ var sig=h.length+"|"+meta.w+"|"+meta.h+"|"+meta.y+"|"+hs(h);if(sig===lastS&&!needCss)return;
+ var c=needCss?css():null;busy=true;
+ call("rcm_sim_live_push",{p_tid:m.tid,p_html:h,p_css:c,p_meta:meta},12000).then(function(){lastS=sig;if(c)needCss=false}).catch(function(){}).then(function(){busy=false})}
+function setW(on){W=on;$("mkhEye").style.display=on?"":"none";
+ if(on&&!pt){lastS="";pt=setInterval(push,2500);push()}
+ if(!on&&pt){clearInterval(pt);pt=null}}
+function ping(){var m=me();if(!m||document.hidden)return;
+ call("rcm_sim_live_ping",{p_tid:m.tid,p_page:PG}).then(function(r){if(!r)return;apply(r);if(r.need_css)needCss=true;setW(!!r.watch);
+  var at=r.note_at||"";
+  if(r.note&&at!==lastNote&&(lastNote!==null||Date.now()-Date.parse(at)<90000)){$("mkhNoteT").textContent=r.note;$("mkhNote").style.display=""}
+  lastNote=at}).catch(function(){})}
+$("mkhNoteX").onclick=function(){$("mkhNote").style.display="none"};
+ping();setInterval(ping,10000);
+})();
+</script>
+
 
 <!-- PIN gate -->
 <div id="vGate" class="gate">
@@ -1046,9 +1129,73 @@ setInterval(flushSign,45000);
 /* ================= trainer dashboard ================= */
 let TD=null;
 async function sha(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(_){return ""}}
+function tdFrom(d,p){return{online:true,pin:p,tr:d.trainees||[],at:(d.attempts||[]).map(a=>({tid:a.trainee_id,sc:a.scenario,scT:a.scenario_title,mode:a.mode,score:a.score,err:a.errors,hints:a.hints,sec:a.seconds,ts:a.created_at})),so:d.signoffs||[],live:new Set((d.live||[]).map(x=>x.id))}}
+window.mkhAfterTrainer=(p,d)=>{TD=tdFrom(d,p);try{sessionStorage.setItem("mkh_sim_ok","1")}catch(_){}renderDash();show("vDash")};
+const GDN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const gfd=d=>{const p=String(d).split("-"),x=new Date(Date.UTC(+p[0],p[1]-1,+p[2]));return GDN[x.getUTCDay()]+" "+p[2]+"-"+p[1]};
+const gt12=t=>{const h=+t.slice(0,2);return((h%12)||12)+":"+t.slice(3,5)+" "+(h<12?"ص":"م")};
+async function gateBox(g){const b=$("gateBox");if(!b)return;
+ if(!g){b.innerHTML='<h2>🔒 حالة الرابط</h2><p style="color:var(--grey);margin:0">جارٍ القراءة…</p>';try{g=await rpc("rcm_sim_gate_admin",{p_pin:TD.pin})}catch(_){b.innerHTML='<h2>🔒 حالة الرابط</h2><div class="coachmsg bad">تعذّر قراءة حالة الرابط.</div>';return}}
+ const ds=g.dates||[];
+ const why=g.mode==="open"?"مفتوح يدوياً، ويبقى مفتوح لين تقفله أو ترجّعه تلقائي.":g.mode==="closed"?"مقفل يدوياً، وما يفتح لين تفتحه أو ترجّعه تلقائي.":g.open?`يقفل تلقائياً اليوم الساعة ${gt12(g.to)}.`:g.next?`يفتح تلقائياً ${gfd(g.next)} الساعة ${gt12(g.from)}.`:"انتهت أيام الدورة، والرابط مغلق نهائياً.";
+ b.innerHTML=`<h2>🔒 حالة الرابط</h2>
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill ${g.open?"ok":"bad"}" style="font-size:14px">${g.open?"🟢 مفتوح الآن للمتدرّبين":"🔴 مقفل الآن على المتدرّبين"}</span><span style="color:var(--navy);font-weight:700">${why}</span></div>
+ <div style="font-size:13px;color:var(--grey);margin:10px 0">أيام الدورة: ${ds.map(d=>`<span class="pill ${d===g.today?"ok":d>g.today?"warn":""}">${gfd(d)}</span>`).join(" ")||"—"} · من ${gt12(g.from)} إلى ${gt12(g.to)}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ${g.mode==="auto"?"sky":"ghost"}" data-gm="auto">🗓 تلقائي حسب أيام الدورة</button><button class="btn ${g.mode==="open"?"sky":"ghost"}" data-gm="open">🔓 افتح الآن</button><button class="btn ${g.mode==="closed"?"sky":"ghost"}" data-gm="closed">🔒 اقفل الآن</button></div>
+ <p style="font-size:12px;color:var(--grey);margin:10px 0 0">المدرّب يدخل برمزه دايماً حتى لو الرابط مقفل.</p>`;
+ b.querySelectorAll("[data-gm]").forEach(x=>x.onclick=()=>setGate(x.dataset.gm));
+}
+async function setGate(m){try{const g=await rpc("rcm_sim_set_gate",{p_pin:TD.pin,p_mode:m});gateBox(g);if(window.mkhGate)mkhGate.apply(g)}catch(_){dlg("تعذّر حفظ حالة الرابط.")}}
+function traineeView(id){
+ const{tr,at,so}=TD;const t=tr.find(x=>String(x.id)===String(id));if(!t)return;
+ const A=at.filter(r=>r.tid===t.id).sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+ const T=A.filter(r=>r.mode==="test");const best=sc=>T.filter(r=>r.sc===sc).reduce((a,r)=>Math.max(a,r.score),-1);
+ const req=reqOf(t.job),done=req.filter(x=>best(x)>=80),sg=so.filter(x=>x.trainee_id===t.id).slice(-1)[0];
+ const ttl=sc=>{const s=SC.find(x=>x.id===sc);return s?s.title:(SKILL[sc]||(A.find(r=>r.sc===sc)||{}).scT||sc)};
+ const other=[...new Set(A.map(r=>r.sc))].filter(x=>!req.includes(x));
+ const ML={test:"اختبار",practice:"تدريب",try:"جرّب",guided:"جرّب",watch:"شاهد"};
+ const dt=v=>{try{return new Date(v).toLocaleString("ar-SA-u-ca-gregory",{dateStyle:"medium",timeStyle:"short"})}catch(_){return String(v||"")}};
+ const mins=Math.round(A.reduce((x,r)=>x+(+r.sec||0),0)/60);
+ const row=sc=>{const b=best(sc),n=A.filter(r=>r.sc===sc),nt=n.filter(r=>r.mode==="test").length;return `<tr><td>${e(ttl(sc))}</td><td>${req.includes(sc)?'<span class="pill warn">مطلوب</span>':'<span class="pill">إضافي</span>'}</td><td>${n.length-nt}</td><td>${nt}</td><td>${b<0?'<span class="pill">لم يختبر</span>':b>=80?`<span class="pill ok">✅ ${b}</span>`:`<span class="pill bad">${b} — لم يجتز</span>`}</td></tr>`};
+ $("dashBody").innerHTML=`<div style="display:flex;gap:8px;margin-bottom:10px" class="noprint"><button class="btn ghost" id="tvBack">→ رجوع للوحة</button><button class="btn sky" id="tvPrint">🖨 طباعة</button>${TD.online?`<button class="btn ok" id="tvLive">👁 شاهد شاشته مباشرة</button>`:""}</div>
+ <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h2 style="margin:0">${e(t.full_name)}</h2><div style="color:var(--grey);font-size:13px">${e(t.center)} · ${e(t.job)} · <span dir="ltr">${e(t.national_id)}</span>${t.email?` · <span dir="ltr">${e(t.email)}</span>`:""}${t.mobile?` · <span dir="ltr">${e(t.mobile)}</span>`:""}</div>${t.created_at?`<div style="color:var(--grey);font-size:12px;margin-top:2px">سجّل: ${dt(t.created_at)}</div>`:""}</div></div>
+ <div style="margin-top:10px;font-weight:700;color:var(--navy)">مساره التدريبي: اجتاز ${done.length} من ${req.length} اختبارات مطلوبة</div><div class="bar" style="margin-top:6px"><i style="width:${req.length?done.length/req.length*100:0}%;background:${done.length===req.length&&req.length?"var(--ok)":"var(--sky)"}"></i></div>
+ ${sg?`<div class="coachmsg ok" style="margin-top:10px">✅ استلم المهارات · رقم الإقرار ${e(sg.ref)} · ${dt(sg.created_at)}</div>`:`<div class="coachmsg" style="margin-top:10px">${done.length===req.length&&req.length?"اجتاز كل المطلوب ولم يوقّع إقرار استلام المهارات بعد.":"لم يكمل الاختبارات المطلوبة بعد."}</div>`}</div>
+ <div class="kp" style="margin:12px 0"><div class="kpi"><b>${A.length}</b><span>محاولة</span></div><div class="kpi"><b>${T.length}</b><span>اختبار</span></div><div class="kpi"><b>${T.length?Math.round(T.reduce((x,r)=>x+r.score,0)/T.length):"—"}</b><span>متوسط اختباراته</span></div><div class="kpi"><b>${mins}</b><span>دقيقة داخل المحاكي</span></div><div class="kpi"><b style="font-size:15px">${A.length?dt(A[0].ts):"—"}</b><span>آخر نشاط</span></div></div>
+ <div class="card"><h2>مساره: السيناريوهات والحالات</h2><div style="overflow:auto"><table class="dt"><tr><th>السيناريو</th><th>النوع</th><th>تدريب</th><th>اختبارات</th><th>أفضل درجة</th></tr>${[...req,...other].map(row).join("")||'<tr><td colspan="5" style="text-align:center;color:var(--grey)">لا يوجد</td></tr>'}</table></div></div>
+ ${sg?`<div class="card"><h2>إقرار استلام المهارات</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px;line-height:2">رقم الإقرار: <b>${e(sg.ref)}</b><br>الاسم الموقَّع: <b>${e(sg.signed_name||"")}</b><br>التاريخ: ${dt(sg.created_at)}</div>${String(sg.signature||"").startsWith("data:image/png;base64,")?`<img src="${sg.signature}" alt="التوقيع" style="max-width:260px;max-height:120px;border:1px solid #d8e0ea;border-radius:10px;background:#fff">`:""}</div></div>`:""}
+ <div class="card"><h2>سجل المحاولات (الأحدث أولاً)</h2><div style="overflow:auto"><table class="dt"><tr><th>التاريخ</th><th>السيناريو</th><th>الوضع</th><th>الدرجة</th><th>أخطاء</th><th>تلميحات</th><th>المدة</th></tr>${A.map(r=>`<tr><td>${dt(r.ts)}</td><td>${e(ttl(r.sc))}</td><td>${e(ML[r.mode]||r.mode)}</td><td>${r.mode==="test"?`<span class="pill ${r.score>=80?"ok":"bad"}">${r.score}</span>`:r.score??"—"}</td><td>${r.err??"—"}</td><td>${r.hints??"—"}</td><td>${r.sec!=null?Math.floor(r.sec/60)+":"+String(r.sec%60).padStart(2,"0"):"—"}</td></tr>`).join("")||'<tr><td colspan="7" style="text-align:center;color:var(--grey)">ما سوّى أي محاولة بعد</td></tr>'}</table></div></div>`;
+ $("tvBack").onclick=renderDash;if($("tvLive"))$("tvLive").onclick=()=>liveView(t.id);$("tvPrint").onclick=()=>{try{window.print()}catch(_){}};window.scrollTo(0,0);
+}
+let LV=null;
+function liveView(id){const t=TD.tr.find(x=>String(x.id)===String(id));if(!t||!TD.online)return;
+ const imgs={};document.querySelectorAll("img").forEach(i=>{const s=i.getAttribute("src")||"";if(s.length>3000)imgs[s.length+":"+s.slice(30,60)]=s});
+ const tok=LV={id:t.id,have:"",css:"",imgs,fonts:[...document.querySelectorAll("style")].map(s=>(s.textContent.match(/@font-face\s*\{[^}]*\}/g)||[]).join("")).join("")};
+ $("dashBody").innerHTML=`<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center"><button class="btn ghost" id="lvBack">→ رجوع لصفحة المتدرّب</button><b style="color:var(--navy);font-size:17px">👁 شاشة ${e(t.full_name)} — مباشر</b><span id="lvSt" class="pill">جارٍ الاتصال…</span></div>
+ <div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="in" id="lvNote" maxlength="300" style="flex:1;min-width:200px" placeholder="اكتب توجيه يظهر على شاشة المتدرّب (مثال: عدّل نوع الهوية)"><button class="btn sky" id="lvSend">📨 أرسل له</button></div><div id="lvSent" style="font-size:12px;color:var(--grey);margin-top:6px">المتدرّب يشوف على شاشته إشارة «المدرّب يتابع شاشتك الآن» طول ما أنت فاتح هذي الصفحة.</div></div>
+ <div class="card" style="padding:10px"><div id="lvEmpty" style="text-align:center;color:var(--grey);padding:40px 10px">بانتظار شاشة المتدرّب…</div><div id="lvWrap" dir="ltr" style="overflow:hidden;border:1px solid #d8e0ea;border-radius:10px;background:#fff;display:none"><iframe id="lvF" sandbox="allow-same-origin" title="شاشة المتدرّب" style="border:0;display:block;transform-origin:0 0"></iframe></div></div>`;
+ $("lvBack").onclick=()=>{LV=null;traineeView(t.id)};
+ const send=async()=>{const v=$("lvNote").value.trim();if(!v)return;try{await rpc("rcm_sim_live_note",{p_pin:TD.pin,p_tid:t.id,p_note:v});$("lvSent").textContent="✅ وصل التوجيه: "+v;$("lvNote").value=""}catch(_){$("lvSent").textContent="تعذّر الإرسال، حاول مرة ثانية."}};
+ $("lvSend").onclick=send;$("lvNote").onkeydown=ev=>{if(ev.key==="Enter")send()};
+ window.scrollTo(0,0);lvTick(tok);
+}
+async function lvTick(tok){
+ if(LV!==tok)return;if(!$("lvF")||$("vDash").classList.contains("hidden")){LV=null;return}
+ try{const r=await rpc("rcm_sim_live_get",{p_pin:TD.pin,p_tid:tok.id,p_have:tok.have});
+  if(LV!==tok||!$("lvF"))return;
+  const st=$("lvSt"),pg=r.page==="journey.html"?"رحلة المريض":"المحاكي";
+  st.className="pill "+(r.online?"ok":"");st.textContent=r.online?`🟢 متصل الآن · ${pg}`:"⚪ غير متصل الآن — تظهر شاشته أول ما يفتح المحاكي";
+  if(r.html!=null){tok.have=r.ver;if(r.css)tok.css=r.css;const m=r.meta||{},w=m.w||390,h=m.h||700,f=$("lvF"),wr=$("lvWrap");
+   $("lvEmpty").style.display="none";wr.style.display="";
+   const sc=Math.min(1,(wr.parentNode.clientWidth-22)/w);f.style.width=w+"px";f.style.height=h+"px";f.style.transform=`scale(${sc})`;wr.style.width=Math.round(w*sc)+"px";wr.style.height=Math.round(h*sc)+"px";wr.style.margin="0 auto";
+   f.onload=()=>{try{const dd=f.contentDocument;dd.querySelectorAll("img[data-k]").forEach(i=>{const s=tok.imgs[i.getAttribute("data-k")];if(s)i.src=s});f.contentWindow.scrollTo(0,m.y||0)}catch(_){}};
+   f.srcdoc=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${tok.fonts}</style><style>${tok.css}</style><style>html{scroll-behavior:auto!important}*{pointer-events:none!important;animation:none!important;transition:none!important}</style></head><body class="${e(m.bc||"")}">${r.html}</body></html>`}
+ }catch(_){const st=$("lvSt");if(st){st.className="pill bad";st.textContent="تعذّر الاتصال — أحاول مرة ثانية"}}
+ setTimeout(()=>lvTick(tok),2500);
+}
 async function openDash(){
- const p=await dlg("رمز المدرّب",[["دخول",true,"sky"],["إلغاء",false]],true);if(!p)return;
- try{const d=await rpc("rcm_sim_trainer",{p_pin:p});TD={online:true,tr:d.trainees||[],at:(d.attempts||[]).map(a=>({tid:a.trainee_id,sc:a.scenario,scT:a.scenario_title,mode:a.mode,score:a.score,err:a.errors,sec:a.seconds,ts:a.created_at})),so:d.signoffs||[]}}
+ let p=await dlg("رمز المدرّب",[["دخول",true,"sky"],["إلغاء",false]],true);if(!p)return;p=mkhDigits(p);
+ try{const d=await rpc("rcm_sim_trainer",{p_pin:p});TD=tdFrom(d,p);try{sessionStorage.setItem("mkh_tr_ok","1")}catch(_){}}
  catch(err){if(String(err).includes("denied")){dlg("رمز غير صحيح");return}
   if(await sha(p)!==TR_HASH){dlg("رمز غير صحيح");return}
   const L=localRecs(),people={};L.forEach(r=>{people[r.nid]={id:r.nid,full_name:r.name,national_id:r.nid,center:r.center,job:r.job}});
@@ -1079,13 +1226,15 @@ function renderDash(){
  const centers=[...new Set(tr.map(t=>t.center))];
  const cs=[...new Set(tr.map(t=>t.center))].sort();
  $("dashBody").innerHTML=`${TD.online?"":'<div class="coachmsg bad">بدون إنترنت — تعرض نتائج هذا الجهاز فقط.</div>'}
+ ${TD.online?'<div class="card" id="gateBox"></div>':""}
  <div class="card"><h2>📄 كشف مركز (للإرسال للرعاية الأولية)</h2><div class="row"><div class="fld"><label>اختر المركز</label><select class="in" id="dC">${cs.map(c=>`<option>${e(c)}</option>`).join("")}</select></div><button class="btn sky" id="dRep" ${cs.length?"":"disabled"}>عرض الكشف وطباعته</button></div></div>
  <div class="kp" style="margin:12px 0"><div class="kpi"><b>${tr.length}</b><span>متدرّب مسجّل</span></div><div class="kpi"><b>${signedN}</b><span>استلموا المهارات</span></div><div class="kpi"><b>${T.length}</b><span>اختبار</span></div><div class="kpi"><b>${avg(T)}</b><span>متوسط الدرجات</span></div><div class="kpi"><b>${T.length?Math.round(T.filter(r=>r.score>=80).length/T.length*100):0}%</b><span>نسبة النجاح (80+)</span></div></div>
- <div class="card"><h2>المتدرّبين</h2><div style="overflow:auto"><table class="dt"><tr><th>الاسم</th><th>الهوية</th><th>المركز</th><th>الوظيفة</th><th>الإيميل</th><th>الإنجاز</th><th>استلام المهارات</th></tr>${rows.map(r=>`<tr><td>${e(r.t.full_name)}</td><td dir="ltr" style="text-align:right">${e(r.t.national_id)}</td><td>${e(r.t.center)}</td><td>${e(r.t.job)}</td><td dir="ltr" style="text-align:right;font-size:12px">${e(r.t.email||"")}</td><td><div class="bar"><i style="width:${r.req.length?r.done/r.req.length*100:0}%;background:${r.done===r.req.length?"var(--ok)":"var(--sky)"}"></i></div><small>${r.done}/${r.req.length}</small></td><td>${r.sg?`<span class="pill ok">✅ ${e(r.sg.ref)}</span><br><small>${new Date(r.sg.created_at).toLocaleDateString("ar-SA-u-ca-gregory")}</small>`:'<span class="pill">لم يُستلم</span>'}</td></tr>`).join("")||'<tr><td colspan="7" style="text-align:center;color:var(--grey)">لا يوجد متدرّبين بعد</td></tr>'}</table></div></div>
+ <div class="card"><h2>المتدرّبين</h2><p style="margin:-6px 0 10px;color:var(--grey);font-size:13px">اضغط على اسم المتدرّب عشان تفتح صفحته وتشوف شاشته مباشرة. 🟢 = فاتح المحاكي الآن. ${TD.online?`<button class="btn ghost" style="padding:2px 10px;font-size:12px" id="dRef">🔄 تحديث</button>`:""}</p><div style="overflow:auto"><table class="dt"><tr><th>الاسم</th><th>الهوية</th><th>المركز</th><th>الوظيفة</th><th>الإيميل</th><th>الإنجاز</th><th>استلام المهارات</th></tr>${rows.map(r=>`<tr><td><button class="btn ghost" style="padding:4px 10px;font-weight:700;text-align:right" data-tv="${e(r.t.id)}">${TD.live&&TD.live.has(r.t.id)?"🟢":"👁"} ${e(r.t.full_name)}</button></td><td dir="ltr" style="text-align:right">${e(r.t.national_id)}</td><td>${e(r.t.center)}</td><td>${e(r.t.job)}</td><td dir="ltr" style="text-align:right;font-size:12px">${e(r.t.email||"")}</td><td><div class="bar"><i style="width:${r.req.length?r.done/r.req.length*100:0}%;background:${r.done===r.req.length?"var(--ok)":"var(--sky)"}"></i></div><small>${r.done}/${r.req.length}</small></td><td>${r.sg?`<span class="pill ok">✅ ${e(r.sg.ref)}</span><br><small>${new Date(r.sg.created_at).toLocaleDateString("ar-SA-u-ca-gregory")}</small>`:'<span class="pill">لم يُستلم</span>'}</td></tr>`).join("")||'<tr><td colspan="7" style="text-align:center;color:var(--grey)">لا يوجد متدرّبين بعد</td></tr>'}</table></div></div>
  <div class="card"><h2>حسب المركز</h2><table class="dt"><tr><th>المركز</th><th>متدرّبين</th><th>استلموا المهارات</th><th>متوسط الاختبارات</th></tr>${centers.map(c=>{const rs=rows.filter(r=>r.t.center===c),ids=new Set(rs.map(r=>r.t.id)),t=T.filter(a=>ids.has(a.tid));return `<tr><td>${e(c)}</td><td>${rs.length}</td><td>${rs.filter(r=>r.sg).length}</td><td>${t.length?avg(t):"—"}</td></tr>`}).join("")}</table></div>
  <div class="card"><h2>حسب المسار</h2><table class="dt"><tr><th>المسار</th><th>سيناريوهات</th><th>اختبارات</th><th>المتوسط</th><th>النجاح (80+)</th></tr>${[...new Set(SC.map(x=>x.track))].map(t=>{const ids=new Set(SC.filter(x=>x.track===t).map(x=>x.id)),a=T.filter(r=>ids.has(r.sc));return `<tr><td>${e(t)}${t===OBT?' <button class="btn ghost" style="padding:2px 10px;font-size:12px" data-og="1">📚 الدليل</button>':""}</td><td>${ids.size}</td><td>${a.length}</td><td>${a.length?avg(a):"—"}</td><td>${a.length?Math.round(a.filter(r=>r.score>=80).length/a.length*100)+"%":"—"}</td></tr>`}).join("")}</table></div>
  <div class="card"><h2>حسب السيناريو (الاختبارات)</h2><table class="dt"><tr><th>السيناريو</th><th>عدد</th><th>المتوسط</th><th style="width:35%">النجاح</th></tr>${per.map(p=>`<tr><td>${p.s.ic} ${e(p.s.title)}</td><td>${p.n}</td><td>${p.n?p.avg:"—"}</td><td><div class="bar"><i style="width:${p.pass}%;background:${p.pass>=80?"var(--ok)":"var(--sky)"}"></i></div><small>${p.n?p.pass+"%":""}</small></td></tr>`).join("")}</table></div>`;
  const dr=$("dRep");if(dr)dr.onclick=()=>centerReport($("dC").value);document.querySelectorAll("[data-og]").forEach(b=>b.onclick=openGuide);
+ document.querySelectorAll("[data-tv]").forEach(b=>b.onclick=()=>traineeView(b.dataset.tv));gateBox();if($("dRef"))$("dRef").onclick=async()=>{try{TD=tdFrom(await rpc("rcm_sim_trainer",{p_pin:TD.pin}),TD.pin);renderDash()}catch(_){}};
 }
 async function csv(){const{tr,at,so}=TD;const name=id=>{const t=tr.find(x=>x.id===id);return t?[t.full_name,t.national_id,t.center,t.job,t.email||""]:["","","","",""]};
  const h=["date","name","national_id","center","job","email","scenario","mode","score","errors","seconds"];
@@ -1179,7 +1328,7 @@ function rfUpd(){
 function openGuide(){renderGuide();show("vGuide")}
 
 /* ================= wiring ================= */
-$("pinGo").onclick=()=>{if($("pinIn").value===PIN_ENTRY){try{sessionStorage.setItem("mkh_sim_ok","1")}catch(_){}goHome()}else $("pinErr").classList.remove("hidden")};
+$("pinGo").onclick=()=>{if(mkhDigits($("pinIn").value)===PIN_ENTRY){try{sessionStorage.setItem("mkh_sim_ok","1")}catch(_){}goHome()}else $("pinErr").classList.remove("hidden")};
 $("pinIn").onkeydown=ev=>{if(ev.key==="Enter")$("pinGo").click()};
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 document.querySelectorAll("[data-mic]").forEach(b=>b.onclick=()=>dictate($(b.dataset.mic),b));
