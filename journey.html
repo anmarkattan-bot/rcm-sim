@@ -144,7 +144,8 @@ const INSURERS={
 const agrOf=k=>{const i=INSURERS[k];return [i.s+" / Saudi Patient",i.s+" / Non-Saudi Patient","Guarantee Letter - "+i.n]};
 const GOVP="SAUDI GOVERNMENT (FREE)";
 /* اتفاقيات الحكومة السعودية — تُكمّل من قائمة رقيم الرسمية */
-const GOV_AGR=["Saudi Agreement (Free)"];
+const GOV_AGR=["W0024 \u00b7 AIDS or hepatitis patient (Free)", "W0013 \u00b7 Balochy tribes (Free)", "W0005 \u00b7 Cases of domestic violence (Free)", "W0021 \u00b7 Child of Saudi woman (Free)", "W0004 \u00b7 Contracted with MOD (Free)", "W0002 \u00b7 Contracted with Saudi government (Free)", "W0028 \u00b7 Displaced tribes (Free)", "W0027 \u00b7 Elbaramawy (Free)", "W0026 \u00b7 Eltarksaty (Free)", "W0014 \u00b7 Emergency case with identified conditions (Free)", "W0001 \u00b7 GCC Resident/Visitor (Free)", "W0008 \u00b7 Handicapped, elderly, or orphan (Free)", "W0022 \u00b7 Husband of a Saudi (Free)", "W0018 \u00b7 Identified to be treated as Saudi in ID card (Free)", "W0019 \u00b7 Iraqi refugee (Free)", "W0011 \u00b7 Khalifa tribe with identified conditions (Free)", "W0023 \u00b7 Leprosy patients (Free)", "W0010 \u00b7 Passer-by, not insured (Free)", "W0020 \u00b7 Pilgrims or Umrah visitor, valid visa (Free)", "W0006 \u00b7 Prisoner (Free)", "W0007 \u00b7 Prisoner under Investigation (Free)", "W0017 \u00b7 Roaming card holders (Free)", "SAUDI01 \u00b7 Saudi Agreement (Free)", "W0015 \u00b7 Scholarship students (Free)", "W0003 \u00b7 Sponsored by a Saudi (Free)", "W0025 \u00b7 Sponsored home nurse (Free)", "W0009 \u00b7 TB Infected, IQAMA is valid (Free)", "W0029 \u00b7 The Empty Quarter tribes (Free)", "W0016 \u00b7 Wife of a Saudi (Free)", "W0012 \u00b7 Yemeni related to the princes identified (Free)"];
+const GA_SAUDI="SAUDI01 · Saudi Agreement (Free)",GA_BURMA="W0027 · Elbaramawy (Free)";
 const SELFP="Self Pay";const SELF_AGR=["Self Pay Agreement - CASH"];
 const CLINICS=["Family Medicine Clinic","Well Baby and Vaccination Clinic","Antenatal Care Clinic","Chronic Disease Clinic (NCD)","Community Screening Clinic","Dental Clinic"];
 const VTYPES=["New Visit","Followup Visit","Walk-in"];
@@ -263,7 +264,7 @@ const CASES=[
  pmh:"Medically free",allergy:"No Known Drug Allergies",
  dxOk:["J06.9"],dxSec:[],must:["PART"],rec:[],
  alerts:["تأمينه منتهي وهو سعودي: جهة الدفع SAUDI GOVERNMENT (FREE) — لا تُرسل موافقات لشركة التأمين، والمريض ما يدفع شيء."]},
-{id:"c4",ic:"👨",t:"رجل 42 سنة (برماوي) — فحص مبكر (سكر · ضغط · دهون)",sex:"M",age:42,dob:"1984-04-11",nAr:"عمران محمد نور عبدالله",nEn:"IMRAN MOHAMMED NOOR ABDULLAH",idT:"Iqama",idN:"2398826153",nat:"MYANMAR",govElig:true,comm:"الجالية البرماوية — له أهلية علاج حكومي",ptype:"Non-Hajj Local Patient",mob:"0532261904",
+{id:"c4",ic:"👨",t:"رجل 42 سنة (برماوي) — فحص مبكر (سكر · ضغط · دهون)",sex:"M",age:42,dob:"1984-04-11",nAr:"عمران محمد نور عبدالله",nEn:"IMRAN MOHAMMED NOOR ABDULLAH",idT:"Iqama",idN:"2398826153",nat:"MYANMAR",govElig:true,govAgr:"W0027 · Elbaramawy (Free)",comm:"الجالية البرماوية — له أهلية علاج حكومي (Elbaramawy)",ptype:"Non-Hajj Local Patient",mob:"0532261904",
  mds:{lang:"عربي",rel:"الإسلام",mar:"متزوج",occ:"موظف قطاع خاص",edu:"جامعي",emp:"يعمل",elg:"قطاع حكومي"},
  says:["السلام عليكم، أبغى أسوي فحص شامل.","هذي إقامتي، أنا من الجالية البرماوية وعندي أهلية علاج، وكمان عندي تأمين ميدغلف من الشركة.","متزوج، أشتغل في شركة خاصة، جامعي. الجوال 0532261904."],
  ins:{k:"mdg",agr:1,mem:"MG-4192057",pol:"MG-POL-18902",cls:"Class A",from:"2026-07-01",to:"2027-06-30",elig:"ok"},saudi:false,
@@ -355,7 +356,7 @@ const CASES=[
  trap:{TSH:{code:"MN-1-1",msg:"TSH is not clinically justified for hair loss without documented thyroid symptoms",kw:[["thyroid"]],help:"اذكر أعراض الغدة: تعب وعدم تحمل البرد مع تساقط شعر منتشر — هذا يبرر تحليل TSH.",tpl:"Diffuse hair loss for 4 months with fatigue and cold intolerance; heavy menses. TSH required to exclude hypothyroidism as a cause of telogen effluvium."}},
  alerts:["علاج تساقط الشعر مستثنى من وثيقة التأمين — المينوكسيديل يُرفض ولا يقبل الاستئناف.","تحاليل البحث عن السبب (CBC · Ferritin · TSH) تُقبل بالمبرر الطبي."]}
 ];
-CASES.forEach(c=>{c.bmi=c.vit.ht&&c.vit.wt?+(c.vit.wt/((c.vit.ht/100)**2)).toFixed(1):null});
+CASES.forEach(c=>{c.govAgr=c.govAgr||(c.saudi?GA_SAUDI:null);c.bmi=c.vit.ht&&c.vit.wt?+(c.vit.wt/((c.vit.ht/100)**2)).toFixed(1):null});
 const STATIONS={reg:{t:"الاستقبال والتسجيل",ic:"🧾",role:"Registration Desk"},nurse:{t:"التمريض والفرز",ic:"🩺",role:"OP Nurse"},doc:{t:"الطبيب",ic:"👨‍⚕️",role:"Family Medicine Clinic - Doctor"},cash:{t:"المحصّل والفوترة",ic:"💳",role:"Billing - Cashier"}};
 const JOB2ST={"استقبال وتسجيل":"reg","تمريض":"nurse","طبيب":"doc","محصّل":"cash","موظف ضمان صحي":"cash"};
 
@@ -374,7 +375,7 @@ const rnd=n=>Math.floor(Math.random()*n);
 const GE=c=>c.saudi||c.govElig;
 const PK=c=>c.ins.elig==="expired"?(GE(c)?"gov":"self"):"ins";
 const PNAME=c=>({gov:GOVP,self:"Self Pay",ins:INSURERS[c.ins.k].n})[PK(c)];
-const PAGR=c=>({gov:"Saudi Agreement (Free)",self:"Self Pay Agreement - CASH",ins:agrOf(c.ins.k)[c.ins.agr]})[PK(c)];
+const PAGR=c=>({gov:c.govAgr,self:"Self Pay Agreement - CASH",ins:agrOf(c.ins.k)[c.ins.agr]})[PK(c)];
 const nowStr=()=>{const d=new Date(),p=x=>String(x).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
 function toast(msg,k="info",ms=3600){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast "+k;t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),ms)}
 function show(v){["vGate","vHome","vWork"].forEach(x=>$(x).classList.toggle("hidden",x!==v));window.scrollTo(0,0)}
@@ -577,8 +578,9 @@ function regSave(){const c=R.c,r=R.reg;const errs=[],bad=[],why=[];
   if(ins&&ins.elig!=="no"){why.push("لازم تتحقق من الأهلية أولاً (CHECK ELIGIBILITY)");pen("r_noelig",6,"التحقق من الأهلية قبل الحفظ.")}
   else if(ins){why.push("التأمين غير مؤهل (منتهي): احذفه من جهات الدفع");pen("r_keepins",6,"الوثيقة المنتهية ما تبقى جهة دفع.")}
   if(GE(c)){
-   if(!gov){why.push("المراجع سعودي/له أهلية علاج حكومي وتأمينه منتهي: أضف SAUDI GOVERNMENT (FREE) — Saudi Agreement (Free)");pen("r_govexp",8,"السعودي غير المؤهل تأمينياً: جهة الدفع الحكومة المجانية.")}
+   if(!gov){why.push("المراجع سعودي/له أهلية علاج حكومي وتأمينه منتهي: أضف SAUDI GOVERNMENT (FREE) — "+c.govAgr);pen("r_govexp",8,"السعودي غير المؤهل تأمينياً: جهة الدفع الحكومة المجانية.")}
    else if(!ins&&r.payers[0]!==gov){why.push("SAUDI GOVERNMENT (FREE) لازم يكون الأولوية الأولى (Rank 1)");pen("r_govrank",3,"بعد حذف التأمين المنتهي: الحكومة أولوية 1.")}
+   if(gov&&gov.agr&&gov.agr!==c.govAgr){why.push("اتفاقية الحكومة غير صحيحة — الصحيحة: "+c.govAgr);pen("r_govagr",5,"اختر اتفاقية SAUDI GOVERNMENT حسب فئة المريض: "+c.govAgr+".")}
    if(self){why.push("السعودي ما يتحول دفع ذاتي — جهة الدفع الحكومة المجانية");pen("r_selfsa",6,"السعودي غير المؤهل: الحكومة المجانية وليس Self Pay.")}
   }else{
    if(!self){why.push("المراجع غير سعودي وتأمينه منتهي: أضف Self Pay");pen("r_self",8,"غير السعودي غير المؤهل يتحول دفع ذاتي Self Pay.")}
@@ -592,8 +594,9 @@ function regSave(){const c=R.c,r=R.reg;const errs=[],bad=[],why=[];
    if(ins.elig!=="ok"){why.push("لازم تضغط CHECK ELIGIBILITY وتطلع النتيجة Eligible قبل الحفظ");pen("r_noelig",6,"التحقق من الأهلية إلزامي قبل الحفظ.")}
    if(r.payers[0]!==ins){why.push("شركة التأمين لازم تكون الأولوية الأولى (Rank 1)");pen("r_rank",5,"الأولوية لشركة التأمين ثم الحكومة.")}
   }
-  if(GE(c)&&!gov){why.push(c.saudi?"مريض سعودي: أضف SAUDI GOVERNMENT (FREE) — Saudi Agreement (Free) كأولوية 2":"المراجع من الجالية البرماوية وله أهلية علاج: أضف SAUDI GOVERNMENT (FREE) كأولوية 2 بعد التأمين");pen("r_gov",6,"المؤمّن اللي له أهلية علاج حكومي (سعودي أو برماوي): التأمين أولوية 1 والحكومة أولوية 2.")}
+  if(GE(c)&&!gov){why.push(c.saudi?"مريض سعودي: أضف SAUDI GOVERNMENT (FREE) — "+c.govAgr+" كأولوية 2":"المراجع من الجالية البرماوية وله أهلية علاج: أضف SAUDI GOVERNMENT (FREE) — "+c.govAgr+" كأولوية 2 بعد التأمين");pen("r_gov",6,"المؤمّن اللي له أهلية علاج حكومي (سعودي أو برماوي): التأمين أولوية 1 والحكومة أولوية 2.")}
   if(!GE(c)&&gov){why.push("غير السعودي لا يُضاف له SAUDI GOVERNMENT (FREE)");pen("r_govns",6,"الحكومة المجانية للسعودي فقط.")}
+  if(gov&&GE(c)&&gov.agr&&gov.agr!==c.govAgr){why.push("اتفاقية الحكومة غير صحيحة — الصحيحة: "+c.govAgr);pen("r_govagr",5,"اختر اتفاقية SAUDI GOVERNMENT حسب فئة المريض: "+c.govAgr+".")}
   if(self){why.push("المريض مؤهل: لا تضف Self Pay");pen("r_selfx",5,"المؤهل تأمينياً ما يتحول دفع ذاتي.")}
  }
  if(why.length){r.err=sysmsg("bad","تنبيه: البيانات غير صحيحة — صحّحها ثم احفظ",why);renderWork();return}
@@ -602,7 +605,7 @@ function regSave(){const c=R.c,r=R.reg;const errs=[],bad=[],why=[];
 function regElig(i){const c=R.c,r=R.reg,p=r.payers[i];regCollect();
  if(!p.agr){r.eligMsg=sysmsg("bad","CHECK ELIGIBILITY: اختر Agreement أولاً",["لازم تختار الاتفاقية عشان يظهر اسم الـ TPA ويُرسل الطلب لنفيس"]);renderWork();return}
  r.eligDone=true;
- if(c.ins.elig==="expired"){p.elig="no";r.eligShown=true;r.eligMsg=sysmsg("bad","NPHIES Eligibility Response: NOT ELIGIBLE",[`<span class="en">Coverage is not active — policy expired on ${dmy(c.ins.to)}</span>`,c.saudi?"بلّغ المراجع إن التأمين منتهي، وبما إنه سعودي تكون جهة الدفع SAUDI GOVERNMENT (FREE) — Saudi Agreement (Free).":"بلّغ المراجع إن التأمين منتهي، وبما إنه غير سعودي يتحول دفع ذاتي (Self Pay)."]);}
+ if(c.ins.elig==="expired"){p.elig="no";r.eligShown=true;r.eligMsg=sysmsg("bad","NPHIES Eligibility Response: NOT ELIGIBLE",[`<span class="en">Coverage is not active — policy expired on ${dmy(c.ins.to)}</span>`,c.saudi?"بلّغ المراجع إن التأمين منتهي، وبما إنه سعودي تكون جهة الدفع SAUDI GOVERNMENT (FREE) — "+c.govAgr+".":"بلّغ المراجع إن التأمين منتهي، وبما إنه غير سعودي يتحول دفع ذاتي (Self Pay)."]);}
  else{p.elig="ok";r.eligMsg=sysmsg("ok","NPHIES Eligibility Response: ELIGIBLE ✓",[`<span class="en">${e(INSURERS[c.ins.k].n)} · Member ${e(c.ins.mem)} · ${e(c.ins.cls)} · Coverage active until ${dmy(c.ins.to)}</span>`]);}
  renderWork();
 }
