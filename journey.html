@@ -870,6 +870,7 @@ function xlSec(){const k=R.cash,c=R.c;if(!k.inv)return "";k.row=k.row||{el:null,
  ${k.xl?sysmsg("ok","✓ تم حفظ الصف في ملف المتابعة"):`<div class="fg" style="margin-top:10px">${F("ak","AK · Status (حالة الفاتورة)","",SEL("ak",AKOPT,row.ak,"— (فارغ) —"))}${F("al","AL · Notes","ملاحظات",INP("al",row.al))}</div>
  ${k.xerr||""}<div class="bar"><button class="sbtn g" data-act="saveRow">💾 حفظ الصف في الملف</button></div>`}
  </div></div>`}
+function clip(arr){const t=arr.map(v=>String(v??"").replace(/[\t\n]/g," ")).join("\t");try{navigator.clipboard.writeText(t)}catch(_){}window.__clipTSV=t}
 function xlCollect(){const k=R.cash;if(!k.row)return;const a=$("ak"),l=$("al");if(a)k.row.ak=a.value;if(l)k.row.al=l.value.trim()}
 function xlSave(){const c=R.c,k=R.cash,row=k.row;xlCollect();const w=[];const elig=eligRec()[7]==="Eligible";
  if(!row.el){w.push("انسخ صف الأهلية أولاً (من العمود A) — كل صف في الملف يبدأ ببيانات الأهلية");pen("x_el",5,"صف الأهلية يُنسخ من العمود A في ملف المتابعة.")}
@@ -924,8 +925,8 @@ document.addEventListener("click",ev=>{
   close:docClose,
   discharge:()=>{toast("✅ Discharge — خرج المريض وانتقل لقائمة المحصّل","ok");stationDone()},
   openInv:()=>{R.cash.step="inv";renderWork()},genInv:cashGen,dlXl,
-  cpEl:()=>{xlCollect();R.cash.row.el=eligRec().slice();toast("📋 انلصق صف الأهلية في الأعمدة A–U","info");renderWork()},
-  cpBl:()=>{xlCollect();R.cash.row.bl=billRec().slice();toast("📋 انلصق صف الفاتورة في الأعمدة W–AJ","info");renderWork()},
+  cpEl:()=>{xlCollect();R.cash.row.el=eligRec().slice();clip(R.cash.row.el);toast("📋 انلصق صف الأهلية في الأعمدة A–U (ومنسوخ للحافظة: الصقه في الإكسل على الخانة A)","info",4500);renderWork()},
+  cpBl:()=>{xlCollect();R.cash.row.bl=billRec().slice();clip(R.cash.row.bl);toast("📋 انلصق صف الفاتورة في الأعمدة W–AJ (ومنسوخ للحافظة: الصقه في الإكسل على الخانة W)","info",4500);renderWork()},
   rmBl:()=>{xlCollect();R.cash.row.bl=null;renderWork()},saveRow:xlSave,
   clrXl:()=>{if(confirm("مسح كل الصفوف من ملف الإكسل؟")){ls.set(XLKEY(),[]);renderWork()}}
  }[a]||(()=>{}))();
