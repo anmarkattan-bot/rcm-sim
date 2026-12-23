@@ -990,7 +990,7 @@ async function dlXl(){const rows=xlRows();if(!rows.length){toast("الملف ف�
   const put=(col,r,v)=>{if(v===""||v==null)return;const re=new RegExp(`<c r="${col}${r}" s="(\\d+)" t="n"></c>`);x=x.replace(re,(m,s)=>{if(DT.has(col)){const n=serial(v);return typeof n==="number"?`<c r="${col}${r}" s="${s}"><v>${n}</v></c>`:`<c r="${col}${r}" s="${s}" t="inlineStr"><is><t>${XL(v)}</t></is></c>`}
    if(NUM.has(col)&&!isNaN(+v))return `<c r="${col}${r}" s="${s}"><v>${+v}</v></c>`;return `<c r="${col}${r}" s="${s}" t="inlineStr"><is><t>${XL(v)}</t></is></c>`})};
   rows.forEach((row,i)=>{const r=i+2;(row.el||[]).forEach((v,j)=>put(L1[j],r,v));(row.bl||[]).forEach((v,j)=>put(L2[j],r,v));put("AK",r,row.ak);put("AL",r,row.al)});
-  z.file(p,x);const out=await z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  z.file(p,x);const out=await z.generateAsync({type:"blob",compression:"DEFLATE",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
   const u=URL.createObjectURL(out);const a=document.createElement("a");a.href=u;a.download=`نموذج_متابعة_الأهلية_والفواتير_${TODAY}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);toast("✅ تم تنزيل ملف الإكسل بنفس النموذج المعتمد","ok");
  }catch(err){toast("تعذّر تجهيز ملف الإكسل — تأكد من الاتصال بالإنترنت","bad")}}
 
