@@ -313,7 +313,8 @@ ping();setInterval(ping,10000);
  <div class="wave"></div>
  <div class="wrap">
   <div class="card" id="meCard"></div>
-  <a href="./journey.html" style="text-decoration:none;display:block"><div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px solid var(--ok);background:linear-gradient(135deg,#f1fbf6,#fff)"><div style="font-size:40px">🏥</div><div style="flex:1;min-width:220px"><h2 style="margin:0 0 4px">رحلة المريض المؤمَّن — المحاكاة الكاملة (جديد)</h2><div style="color:var(--grey);font-size:13.5px">10 مراجعين حقيقيين · الاستقبال ← التمريض ← الطبيب ← المحصّل · نفيس وشركات التأمين ترد على الموافقات · كل متدرب في محطة وظيفته</div></div><span class="btn ok">ابدأ ←</span></div></a>
+  <a href="./journey.html" style="text-decoration:none;display:block"><div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px solid var(--ok);background:linear-gradient(135deg,#f1fbf6,#fff)"><div style="font-size:40px">🏥</div><div style="flex:1;min-width:220px"><h2 style="margin:0 0 4px">رحلة المريض المؤمَّن — ابدأ المحاكاة</h2><div style="color:var(--grey);font-size:13.5px">المريض ينتقل بينكم: الاستقبال ← التمريض ← الطبيب ← المحصّل · كل متدرّب يشوف حالات محطته فقط</div></div><span class="btn ok">ابدأ ←</span></div></a>
+  <div id="solo" class="hidden">
   <div class="card">
    <h2>اختر الوضع</h2>
    <div class="modes">
@@ -324,6 +325,7 @@ ping();setInterval(ping,10000);
   </div>
   <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:2px solid var(--sky)"><div style="font-size:34px">🤰</div><div style="flex:1;min-width:200px"><h2 style="margin:0">جديد: مسار صحة الحامل</h2><div style="color:var(--grey);font-size:13px">6 سيناريوهات من أدلة الصحة القابضة (الحجز، تصنيف الخطورة، الضغط، الموافقة المسبقة، MEWS والنزيف، المطالبات) + دليل مرجعي بأدوات حساب.</div></div><button class="btn sky" id="openGuide">📚 افتح دليل صحة الحامل</button></div>
    <div id="scList"></div>
+  </div>
   <div class="card" style="margin-top:16px">
    <h2>مفاهيم سريعة</h2>
    <div class="concepts">
@@ -346,12 +348,11 @@ ping();setInterval(ping,10000);
  <div class="wrap" style="max-width:720px">
   <div class="card">
    <div class="row" style="flex-direction:column;align-items:stretch">
-    <div class="fld"><label>الاسم الرباعي *</label><div class="micwrap"><input class="in" id="rName" autocomplete="name"><button class="mic" data-mic="rName" title="إملاء صوتي">🎤</button></div></div>
-    <div class="fld"><label>رقم الهوية / الإقامة *</label><input class="in" id="rNid" inputmode="numeric" maxlength="10" placeholder="10 أرقام" style="direction:ltr;text-align:right"></div>
-    <div class="fld"><label>المركز الصحي *</label><div class="micwrap"><input class="in" id="rCenter"><button class="mic" data-mic="rCenter" title="إملاء صوتي">🎤</button></div></div>
+    <div class="fld"><label>الاسم (الأول والأخير) *</label><div class="micwrap"><input class="in" id="rName" autocomplete="name"><button class="mic" data-mic="rName" title="إملاء صوتي">🎤</button></div></div>
+    <div class="fld"><label>المركز الصحي *</label><select class="in" id="rCenter"><option value="">— اختر —</option><optgroup label="قطاع مستشفى النور"><option>العزيزية</option><option>الكعكية</option><option>العوالي</option><option>بطحاء قريش</option><option>الإسكان</option><option>كدي والهجرة</option></optgroup><optgroup label="قطاع مستشفى أجياد"><option>السليمانية</option><option>الهجلة</option></optgroup><optgroup label="قطاع مستشفى الزاهر"><option>الزاهر</option><option>بحرة</option><option>المنصور</option><option>الضيافة</option><option>التخصصي</option><option>ملقية</option><option>المقرح</option><option>الهنداوية</option><option>مخطط الأمير أحمد</option><option>العتيبية</option></optgroup><optgroup label="قطاع مستشفى حراء"><option>البحيرات والفيحاء</option><option>النوارية</option><option>الحميمة</option><option>أبو عروة</option></optgroup><optgroup label="قطاع مستشفى الششة"><option>جعرانة</option><option>العدل</option><option>الراشدية</option><option>الملاوي</option><option>شرائع 7</option><option>شارع الحج</option><option>شرائع المجاهدين</option><option>المعابدة</option></optgroup></select></div>
     <div class="fld"><label>الوظيفة *</label><select class="in" id="rJob"><option value="">— اختر —</option><option>استقبال وتسجيل</option><option>تمريض</option><option>طبيب</option><option>محصّل</option><option>موظف ضمان صحي</option><option>مدير مركز</option><option>أخرى</option></select></div>
     <div class="fld"><label>الإيميل الوزاري *</label><input class="in" id="rEmail" type="email" inputmode="email" placeholder="name@moh.gov.sa" style="direction:ltr;text-align:right" autocomplete="email"></div>
-    <div class="fld"><label>رقم الجوال (واتساب) *</label><input class="in" id="rMob" inputmode="tel" maxlength="10" placeholder="05XXXXXXXX" style="direction:ltr;text-align:right"></div>
+    <div class="fld"><label>رقم الجوال *</label><input class="in" id="rMob" inputmode="tel" maxlength="10" placeholder="05XXXXXXXX" style="direction:ltr;text-align:right"></div>
    </div>
    <div id="rErr" class="coachmsg bad hidden"></div>
    <div class="ctl"><button class="btn sky" id="rSave">حفظ والمتابعة</button><button class="btn ghost" id="rBack">رجوع</button></div>
@@ -1036,7 +1037,7 @@ function finish(){
  $("rHome").onclick=()=>{$("rov").classList.add("hidden");goHome()};
 }
 function show(v){["vGate","vHome","vReg","vSign","vSim","vDash","vGuide"].forEach(x=>$(x).classList.toggle("hidden",x!==v));window.scrollTo(0,0)}
-function goHome(){if(location.hash==="#reg"){window.__fromJ=true;history.replaceState(null,"",location.pathname);setTimeout(openReg,0)}ST.tok=Math.random();try{speechSynthesis.cancel()}catch(_){}renderHome();show("vHome")}
+function goHome(){if(location.hash==="#reg"){window.__fromJ=true;history.replaceState(null,"",location.pathname);setTimeout(openReg,0)}ST.tok=Math.random();try{speechSynthesis.cancel()}catch(_){}renderHome();$("solo").classList.toggle("hidden",!trPin());show("vHome")}
 function setMode(m){MODE=m;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("on",b.dataset.mode===m))}
 function renderHome(){
  renderMe();const req=ME?reqOf(ME.job):[];
@@ -1047,43 +1048,53 @@ function renderHome(){
 
 /* ================= trainee, results & sync (Supabase RPC, offline queue) ================= */
 const SB_URL="https://hnboiglmjxpyjfptremi.supabase.co",SB_KEY="sb_publishable_bxGXAMWgEu_R21tOb4Uzlw_iitA3i8y";
-const TR_HASH="92a5b302a126f8c48a8aaa5ba4e34037a3f16209ea651a353d03d30d2f564700";
-const REQ={"استقبال وتسجيل":["J-reg-c1","J-reg-c3","J-reg-c4","J-reg-c6"],"تمريض":["J-nurse-c1","J-nurse-c2","J-nurse-c5","J-nurse-c8"],"طبيب":["J-doc-c5","J-doc-c8","J-doc-c9","J-doc-c10"],"محصّل":["J-cash-c3","J-cash-c4","J-cash-c9","J-cash-c10"],"موظف ضمان صحي":["J-cash-c3","J-cash-c4","J-cash-c9","J-cash-c10"]};
-const JMGR=["J-reg-c3","J-nurse-c5","J-doc-c9","J-cash-c10"];
+const REQ={"استقبال وتسجيل":["S-reg"],"تمريض":["S-nurse"],"طبيب":["S-doc"],"محصّل":["S-cash"],"موظف ضمان صحي":["S-cash"]};
+const JMGR=["S-any"];
+/* المهارة تتحقق بإكمال مريض واحد على الأقل في محطة المتدرّب بدرجة 80 فأكثر */
+const scHit=(sc,id)=>{sc=String(sc||"");return id==="S-any"?sc.startsWith("J-"):id.startsWith("S-")?sc.startsWith("J-"+id.slice(2)+"-"):sc===id};
 const SKILL={"reg-new":"تسجيل مريض جديد وإنشاء الزيارة وتحديد جهة الدفع الحكومية","reg-ins":"إضافة التأمين والتحقق من الأهلية وإصدار فاتورة آجلة","reg-exp":"التعامل مع وثيقة تأمين منتهية","reg-net":"التعامل مع منشأة خارج شبكة الوثيقة","reg-pin":"معالجة خطأ تعذّر جلب رقم العضو","nurse":"توثيق الفرز والعلامات الحيوية ومستوى CTAS","doc":"التوثيق السريري والترميز ICD-10-AM وربط الطلبات","pa":"طلب الموافقة المسبقة ومتابعتها وربطها بالطلب","claims":"فحص المطالبات قبل الرفع ومعالجة الرفض وإعادة الرفع"};
 Object.assign(SKILL,{"ob-book":"زيارة الحجز الأولى للحامل: التصنيف وZ34 وفحوص الحجز","ob-risk":"تصنيف خطورة الحمل (أخضر/كهرماني/أحمر) ووصف الأسبرين","ob-htn":"ارتفاع الضغط في الحمل: الترميز والفحوص والإحالة العاجلة","ob-pa":"الموافقة المسبقة لأشعة النمو والدوبلر","ob-mews":"حساب MEWS ومؤشر الصدمة والتصعيد في نزيف ما بعد الولادة","ob-claim":"مطالبات الحمل: ربط التشخيص وإعادة رفع المرفوض"});
 (()=>{const JT={"c1": "طفل 3 سنوات — التهاب اللوزتين", "c2": "طفلة 9 سنوات — ربو", "c3": "رجل 25 سنة — تأمين منتهي (دفع ذاتي)", "c4": "رجل 42 سنة — فحص مبكر", "c5": "رجل 66 سنة — سكري وضغط", "c6": "امرأة 38 سنة — فحص مبكر وسمنة", "c7": "امرأة 52 سنة — ضغط ودهون وماموجرام", "c8": "حامل — أول زيارة متابعة حمل", "c9": "امرأة 34 سنة — نقص فيتامين د", "c10": "امرأة 29 سنة — تساقط الشعر"},ST={"reg": "الاستقبال والأهلية", "nurse": "التمريض والفرز (ESI/CTAS)", "doc": "الطبيب: التوثيق والترميز والموافقات", "cash": "المحصّل: الفاتورة وملف الإكسل"};Object.keys(ST).forEach(s=>Object.keys(JT).forEach(c=>{SKILL["J-"+s+"-"+c]=ST[s]+" · "+JT[c]}))})();
+Object.assign(SKILL,{"S-reg":"الاستقبال: تسجيل المريض والتحقق من الأهلية وفتح الزيارة","S-nurse":"التمريض: العلامات الحيوية والفرز (ESI/CTAS) والتقييمات","S-doc":"الطبيب: التوثيق والترميز ICD-10-AM والرد على رفض الموافقات","S-cash":"المحصّل: إصدار الفاتورة وملف متابعة الأهلية والفواتير","S-any":"إدارة رحلة المريض المؤمَّن: إكمال محطة واحدة على الأقل"});
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
-let ME=ls.get("mkh_sim_me",null);if(ME&&!ME.email){ME.tid=null}
+const TODAY=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Riyadh"}).format(new Date());
+let ME=ls.get("mkh_sim_me",null);if(ME&&(!ME.email||ME.v!==2))ME.tid=null;
+const okToday=()=>!!(ME&&ME.v===2&&ME.tid&&ME.day===TODAY);
+const trPin=()=>{try{return sessionStorage.getItem("mkh_tr_pin")||""}catch(_){return ""}};
+const setTr=p=>{try{sessionStorage.setItem("mkh_tr_ok","1");sessionStorage.setItem("mkh_tr_pin",p)}catch(_){}};
 const reqOf=j=>REQ[j]||JMGR;
 async function rpc(fn,args){const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
 function localRecs(){return ls.get("mkh_rcm_sim_v1",[])}
 function saveRec(r){const a=localRecs();a.push(r);ls.set("mkh_rcm_sim_v1",a);const q=ls.get("mkh_sim_q",[]);q.push(r);ls.set("mkh_sim_q",q);flush()}
 let FL=false;
 async function flush(){if(FL||!ME)return;FL=true;try{
- if(!ME.tid){ME.tid=await rpc("rcm_sim_register",{p_name:ME.name,p_nid:ME.nid,p_center:ME.center,p_job:ME.job,p_mobile:ME.mob||"",p_email:ME.email||""});ls.set("mkh_sim_me",ME)}
+ if(!ME.tid)return;
  let q=ls.get("mkh_sim_q",[]);
  while(q.length){const r=q[0];if(r.nid===ME.nid)await rpc("rcm_sim_attempt",{p_tid:ME.tid,p_sc:r.sc,p_title:r.scT,p_mode:r.mode,p_score:r.score,p_err:r.err,p_hints:r.hints,p_sec:r.sec});q.shift();ls.set("mkh_sim_q",q)}
 }catch(_){}finally{FL=false}}
 setInterval(flush,30000);window.addEventListener("online",flush);
 function myRecs(){return ME?localRecs().filter(r=>r.nid===ME.nid):[]}
-function bestTest(id){return myRecs().filter(r=>r.sc===id&&r.mode==="test").reduce((a,r)=>Math.max(a,r.score),-1)}
+function bestTest(id){return myRecs().filter(r=>scHit(r.sc,id)&&r.mode==="test").reduce((a,r)=>Math.max(a,r.score),-1)}
 function progress(){if(!ME)return{req:[],done:[]};const req=reqOf(ME.job);return{req,done:req.filter(id=>bestTest(id)>=80)}}
 function renderMe(){
  const c=$("meCard");
- if(!ME){c.innerHTML=`<h2>بيانات المتدرّب</h2><p style="color:var(--grey);margin:0 0 10px">سجّل بياناتك عشان تنحفظ نتائجك ويطلع لك إقرار استلام المهارات في النهاية. (وضع «شاهد» متاح بدون تسجيل)</p><button class="btn sky" id="goReg">📝 تسجيل المتدرّب</button>`;$("goReg").onclick=openReg;return}
+ if(!ME){c.innerHTML=`<h2>بيانات المتدرّب</h2><p style="color:var(--grey);margin:0 0 10px">سجّل بياناتك عشان تدخل محطتك مع فريق اليوم، وتنحفظ نتائجك ويطلع لك إقرار استلام المهارات في النهاية.</p><button class="btn sky" id="goReg">📝 تسجيل المتدرّب</button>`;$("goReg").onclick=openReg;return}
  const pr=progress(),all=pr.done.length===pr.req.length,signed=ls.get("mkh_sim_sign_"+ME.nid,null);
- c.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h2 style="margin:0">${e(ME.name)}</h2><div style="color:var(--grey);font-size:13px">${e(ME.center)} · ${e(ME.job)} · <span dir="ltr">${e(ME.nid)}</span> · <span dir="ltr">${e(ME.email||"")}</span></div></div><button class="btn ghost" id="editMe">تعديل البيانات</button></div>
- <div style="margin-top:10px;font-weight:700;color:var(--navy)">مسارك التدريبي: اجتزت ${pr.done.length} من ${pr.req.length} اختبارات مطلوبة</div><div class="prog2"><i style="width:${pr.req.length?pr.done.length/pr.req.length*100:0}%"></i></div>
- ${signed?`<div class="coachmsg ok">✅ تم استلام المهارات · رقم الإقرار ${e(signed.ref)}</div><button class="btn ghost" id="goSign" style="margin-top:8px">عرض الإقرار</button>`:all?`<button class="btn ok" id="goSign">📋 استلام وتسليم المهارات</button>`:`<div style="font-size:13px;color:var(--grey)">اجتز اختبار كل سيناريو عليه علامة «مطلوب» بدرجة 80 فأكثر — بعدها يفتح لك «استلام وتسليم المهارات».</div>`}`;
+ c.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h2 style="margin:0">${e(ME.name)}</h2><div style="color:var(--grey);font-size:13px">${e(ME.center)} · ${e(ME.job)} · <span dir="ltr">${e(ME.mob||"")}</span> · <span dir="ltr">${e(ME.email||"")}</span></div></div><button class="btn ghost" id="editMe">تعديل البيانات</button></div>
+ <div style="margin-top:10px;font-weight:700;color:var(--navy)">${pr.done.length?"✅ أكملت التطبيق العملي في محطتك":"باقي عليك: إكمال مريض واحد على الأقل في محطتك بدرجة 80 فأكثر"}</div><div class="prog2"><i style="width:${pr.req.length?pr.done.length/pr.req.length*100:0}%"></i></div>
+ ${signed?`<div class="coachmsg ok">✅ تم استلام المهارات · رقم الإقرار ${e(signed.ref)}</div><button class="btn ghost" id="goSign" style="margin-top:8px">عرض الإقرار</button>`:all?`<button class="btn ok" id="goSign">📋 استلام وتسليم المهارات</button>`:`<div style="font-size:13px;color:var(--grey)">بعدها يفتح لك «استلام وتسليم المهارات».</div>`}`;
  $("editMe").onclick=openReg;const g=$("goSign");if(g)g.onclick=openSign;
 }
-function openReg(){if(ME){$("rName").value=ME.name;$("rNid").value=ME.nid;$("rCenter").value=ME.center;$("rJob").value=ME.job;$("rMob").value=ME.mob||"";$("rEmail").value=ME.email||""}$("rErr").classList.add("hidden");show("vReg")}
+function openReg(){if(ME){$("rName").value=ME.name;$("rCenter").value=ME.center;$("rJob").value=ME.job;$("rMob").value=ME.mob||"";$("rEmail").value=ME.email||""}$("rErr").classList.add("hidden");show("vReg")}
 function saveReg(){
- const v={name:$("rName").value.trim().replace(/\s+/g," "),nid:$("rNid").value.trim(),center:$("rCenter").value.trim(),job:$("rJob").value,mob:$("rMob").value.trim(),email:$("rEmail").value.trim().toLowerCase()};
- const err=v.name.split(" ").length<3?"اكتب الاسم الثلاثي أو الرباعي":!/^[12]\d{9}$/.test(v.nid)?"رقم الهوية لازم 10 أرقام ويبدأ بـ 1 أو 2":v.center.length<2?"اكتب اسم المركز":!v.job?"اختر الوظيفة":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)?"اكتب الإيميل الوزاري بشكل صحيح":!/^05\d{8}$/.test(v.mob)?"رقم الجوال بصيغة 05XXXXXXXX":"";
+ const v={name:$("rName").value.trim().replace(/\s+/g," "),center:$("rCenter").value.trim(),job:$("rJob").value,mob:mkhDigits($("rMob").value).replace(/^(00)?966/,"0").replace(/^5/,"05"),email:$("rEmail").value.trim().toLowerCase()};
+ const err=v.name.split(" ").length<2?"اكتب الاسم الأول والأخير":v.center.length<2?"اختر المركز الصحي":!v.job?"اختر الوظيفة":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)?"اكتب الإيميل الوزاري بشكل صحيح":!/^05\d{8}$/.test(v.mob)?"رقم الجوال بصيغة 05XXXXXXXX":"";
  if(err){$("rErr").textContent=err;$("rErr").classList.remove("hidden");return}
- if(ME&&ME.nid===v.nid)v.tid=ME.tid;ME=v;ls.set("mkh_sim_me",ME);flush().then(()=>{if(ME.tid)rpc("rcm_sim_register",{p_name:ME.name,p_nid:ME.nid,p_center:ME.center,p_job:ME.job,p_mobile:ME.mob||"",p_email:ME.email||""}).catch(()=>{})});if(window.__fromJ){location.href="./journey.html";return}goHome();
+ const b=$("rSave");b.disabled=true;b.textContent="جارٍ التسجيل…";
+ rpc("rcm_sim_join",{p_name:v.name,p_center:v.center,p_job:v.job,p_mobile:v.mob,p_email:v.email}).then(id=>{
+  v.tid=id;v.nid=v.mob;v.v=2;v.day=TODAY;ME=v;ls.set("mkh_sim_me",ME);flush();location.href="./journey.html"})
+ .catch(()=>{$("rErr").textContent="تعذّر التسجيل، تأكد من الإنترنت وحاول مرة ثانية";$("rErr").classList.remove("hidden")})
+ .then(()=>{b.disabled=false;b.textContent="حفظ والمتابعة"});
 }
 function openSign(){
  const pr=progress(),signed=ls.get("mkh_sim_sign_"+ME.nid,null);
@@ -1093,9 +1104,9 @@ function openSign(){
   <div style="display:flex;justify-content:center;gap:10px;margin-bottom:6px"><img src="${document.querySelector('.logos img.hh').src}" style="height:58px"><img src="${document.querySelectorAll('.logos img')[1].src}" style="height:58px"><img src="${document.querySelectorAll('.logos img')[2].src}" style="height:58px"></div>
   <h2>إقرار استلام وتسليم المهارات</h2>
   <p style="text-align:center;color:var(--grey);margin-top:-6px">برنامج تمكين دورة الإيرادات (RCM) · قسم الضمان الصحي · مراكز الرعاية الصحية الأولية</p>
-  <table class="dt" style="margin:12px 0"><tr><th>الاسم</th><td>${e(ME.name)}</td><th>رقم الهوية</th><td dir="ltr" style="text-align:right">${e(ME.nid)}</td></tr><tr><th>المركز</th><td>${e(ME.center)}</td><th>الوظيفة</th><td>${e(ME.job)}</td></tr><tr><th>الإيميل الوزاري</th><td dir="ltr" style="text-align:right">${e(ME.email||"")}</td><th>الجوال</th><td dir="ltr" style="text-align:right">${e(ME.mob||"")}</td></tr></table>
-  <table class="dt"><tr><th>المهارة</th><th style="width:110px">درجة الاختبار</th></tr>${rows}</table>
-  <p style="line-height:2;margin-top:14px">أقرّ أنا الموقّع أدناه بأنني أتممت التدريب العملي على محاكي دورة الإيرادات في الملف الصحي الإلكتروني، واجتزت اختبارات المهارات الموضّحة أعلاه، واستلمت هذه المهارات وألتزم بتطبيقها في عملي اليومي بالمركز وفق إجراءات الضمان الصحي المعتمدة.</p>
+  <table class="dt" style="margin:12px 0"><tr><th>الاسم</th><td>${e(ME.name)}</td><th>الوظيفة</th><td>${e(ME.job)}</td></tr><tr><th>المركز</th><td colspan="3">${e(ME.center)}</td></tr><tr><th>الإيميل الوزاري</th><td dir="ltr" style="text-align:right">${e(ME.email||"")}</td><th>الجوال</th><td dir="ltr" style="text-align:right">${e(ME.mob||"")}</td></tr></table>
+  <table class="dt"><tr><th>المهارة</th><th style="width:110px">أفضل درجة</th></tr>${rows}</table>
+  <p style="line-height:2;margin-top:14px">أقرّ أنا الموقّع أدناه بأنني أتممت التدريب العملي على محاكي دورة الإيرادات في الملف الصحي الإلكتروني، وطبّقت المهارات الموضّحة أعلاه، واستلمت هذه المهارات وألتزم بتطبيقها في عملي اليومي بالمركز وفق إجراءات الضمان الصحي المعتمدة.</p>
   ${signed?`<div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-top:8px"><div><div style="font-size:12px;color:var(--grey)">التوقيع</div><img src="${signed.sig}" style="height:80px;border-bottom:1px solid var(--line)"></div><div class="coachmsg ok" style="font-size:15px;flex:1">✅ تم الإقرار باسم: <b>${e(signed.name)}</b> · ${e(signed.date)} · رقم الإقرار <b dir="ltr">${e(signed.ref)}</b>${signed.offline?" (سيُرسل عند توفر الإنترنت)":""}</div></div>`:
   `<label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="sAgree" style="width:20px;height:20px"> أوافق على الإقرار أعلاه</label>
   <div class="fld"><label>اكتب اسمك</label><input class="in" id="sName" placeholder="${e(ME.name)}"></div>
@@ -1128,9 +1139,8 @@ setInterval(flushSign,45000);
 
 /* ================= trainer dashboard ================= */
 let TD=null;
-async function sha(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(_){return ""}}
 function tdFrom(d,p){return{online:true,pin:p,tr:d.trainees||[],at:(d.attempts||[]).map(a=>({tid:a.trainee_id,sc:a.scenario,scT:a.scenario_title,mode:a.mode,score:a.score,err:a.errors,hints:a.hints,sec:a.seconds,ts:a.created_at})),so:d.signoffs||[],live:new Set((d.live||[]).map(x=>x.id))}}
-window.mkhAfterTrainer=(p,d)=>{TD=tdFrom(d,p);try{sessionStorage.setItem("mkh_sim_ok","1")}catch(_){}renderDash();show("vDash")};
+window.mkhAfterTrainer=(p,d)=>{setTr(p);TD=tdFrom(d,p);try{sessionStorage.setItem("mkh_sim_ok","1")}catch(_){}renderDash();show("vDash")};
 const GDN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const gfd=d=>{const p=String(d).split("-"),x=new Date(Date.UTC(+p[0],p[1]-1,+p[2]));return GDN[x.getUTCDay()]+" "+p[2]+"-"+p[1]};
 const gt12=t=>{const h=+t.slice(0,2);return((h%12)||12)+":"+t.slice(3,5)+" "+(h<12?"ص":"م")};
@@ -1149,17 +1159,17 @@ async function setGate(m){try{const g=await rpc("rcm_sim_set_gate",{p_pin:TD.pin
 function traineeView(id){
  const{tr,at,so}=TD;const t=tr.find(x=>String(x.id)===String(id));if(!t)return;
  const A=at.filter(r=>r.tid===t.id).sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
- const T=A.filter(r=>r.mode==="test");const best=sc=>T.filter(r=>r.sc===sc).reduce((a,r)=>Math.max(a,r.score),-1);
+ const T=A.filter(r=>r.mode==="test");const best=sc=>T.filter(r=>scHit(r.sc,sc)).reduce((a,r)=>Math.max(a,r.score),-1);
  const req=reqOf(t.job),done=req.filter(x=>best(x)>=80),sg=so.filter(x=>x.trainee_id===t.id).slice(-1)[0];
  const ttl=sc=>{const s=SC.find(x=>x.id===sc);return s?s.title:(SKILL[sc]||(A.find(r=>r.sc===sc)||{}).scT||sc)};
- const other=[...new Set(A.map(r=>r.sc))].filter(x=>!req.includes(x));
+ const other=[...new Set(A.map(r=>r.sc))];
  const ML={test:"اختبار",practice:"تدريب",try:"جرّب",guided:"جرّب",watch:"شاهد"};
  const dt=v=>{try{return new Date(v).toLocaleString("ar-SA-u-ca-gregory",{dateStyle:"medium",timeStyle:"short"})}catch(_){return String(v||"")}};
  const mins=Math.round(A.reduce((x,r)=>x+(+r.sec||0),0)/60);
- const row=sc=>{const b=best(sc),n=A.filter(r=>r.sc===sc),nt=n.filter(r=>r.mode==="test").length;return `<tr><td>${e(ttl(sc))}</td><td>${req.includes(sc)?'<span class="pill warn">مطلوب</span>':'<span class="pill">إضافي</span>'}</td><td>${n.length-nt}</td><td>${nt}</td><td>${b<0?'<span class="pill">لم يختبر</span>':b>=80?`<span class="pill ok">✅ ${b}</span>`:`<span class="pill bad">${b} — لم يجتز</span>`}</td></tr>`};
+ const row=sc=>{const b=best(sc),n=A.filter(r=>scHit(r.sc,sc)),nt=n.filter(r=>r.mode==="test").length;return `<tr><td>${e(ttl(sc))}</td><td>${req.includes(sc)?'<span class="pill warn">مطلوب</span>':'<span class="pill">إضافي</span>'}</td><td>${n.length-nt}</td><td>${nt}</td><td>${b<0?'<span class="pill">لم يختبر</span>':b>=80?`<span class="pill ok">✅ ${b}</span>`:`<span class="pill bad">${b} — لم يجتز</span>`}</td></tr>`};
  $("dashBody").innerHTML=`<div style="display:flex;gap:8px;margin-bottom:10px" class="noprint"><button class="btn ghost" id="tvBack">→ رجوع للوحة</button><button class="btn sky" id="tvPrint">🖨 طباعة</button>${TD.online?`<button class="btn ok" id="tvLive">👁 شاهد شاشته مباشرة</button>`:""}</div>
- <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h2 style="margin:0">${e(t.full_name)}</h2><div style="color:var(--grey);font-size:13px">${e(t.center)} · ${e(t.job)} · <span dir="ltr">${e(t.national_id)}</span>${t.email?` · <span dir="ltr">${e(t.email)}</span>`:""}${t.mobile?` · <span dir="ltr">${e(t.mobile)}</span>`:""}</div>${t.created_at?`<div style="color:var(--grey);font-size:12px;margin-top:2px">سجّل: ${dt(t.created_at)}</div>`:""}</div></div>
- <div style="margin-top:10px;font-weight:700;color:var(--navy)">مساره التدريبي: اجتاز ${done.length} من ${req.length} اختبارات مطلوبة</div><div class="bar" style="margin-top:6px"><i style="width:${req.length?done.length/req.length*100:0}%;background:${done.length===req.length&&req.length?"var(--ok)":"var(--sky)"}"></i></div>
+ <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h2 style="margin:0">${e(t.full_name)}</h2><div style="color:var(--grey);font-size:13px">${e(t.center)} · ${e(t.job)}${t.email?` · <span dir="ltr">${e(t.email)}</span>`:""}${t.mobile?` · <span dir="ltr">${e(t.mobile)}</span>`:""}</div>${t.created_at?`<div style="color:var(--grey);font-size:12px;margin-top:2px">سجّل: ${dt(t.created_at)}</div>`:""}</div></div>
+ <div style="margin-top:10px;font-weight:700;color:var(--navy)">التطبيق العملي: ${done.length?"مكتمل":"لم يكتمل بعد"}</div><div class="bar" style="margin-top:6px"><i style="width:${req.length?done.length/req.length*100:0}%;background:${done.length===req.length&&req.length?"var(--ok)":"var(--sky)"}"></i></div>
  ${sg?`<div class="coachmsg ok" style="margin-top:10px">✅ استلم المهارات · رقم الإقرار ${e(sg.ref)} · ${dt(sg.created_at)}</div>`:`<div class="coachmsg" style="margin-top:10px">${done.length===req.length&&req.length?"اجتاز كل المطلوب ولم يوقّع إقرار استلام المهارات بعد.":"لم يكمل الاختبارات المطلوبة بعد."}</div>`}</div>
  <div class="kp" style="margin:12px 0"><div class="kpi"><b>${A.length}</b><span>محاولة</span></div><div class="kpi"><b>${T.length}</b><span>اختبار</span></div><div class="kpi"><b>${T.length?Math.round(T.reduce((x,r)=>x+r.score,0)/T.length):"—"}</b><span>متوسط اختباراته</span></div><div class="kpi"><b>${mins}</b><span>دقيقة داخل المحاكي</span></div><div class="kpi"><b style="font-size:15px">${A.length?dt(A[0].ts):"—"}</b><span>آخر نشاط</span></div></div>
  <div class="card"><h2>مساره: السيناريوهات والحالات</h2><div style="overflow:auto"><table class="dt"><tr><th>السيناريو</th><th>النوع</th><th>تدريب</th><th>اختبارات</th><th>أفضل درجة</th></tr>${[...req,...other].map(row).join("")||'<tr><td colspan="5" style="text-align:center;color:var(--grey)">لا يوجد</td></tr>'}</table></div></div>
@@ -1194,24 +1204,22 @@ async function lvTick(tok){
  setTimeout(()=>lvTick(tok),2500);
 }
 async function openDash(){
- let p=await dlg("رمز المدرّب",[["دخول",true,"sky"],["إلغاء",false]],true);if(!p)return;p=mkhDigits(p);
- try{const d=await rpc("rcm_sim_trainer",{p_pin:p});TD=tdFrom(d,p);try{sessionStorage.setItem("mkh_tr_ok","1")}catch(_){}}
+ let p=trPin()||await dlg("رمز المدرّب",[["دخول",true,"sky"],["إلغاء",false]],true);if(!p)return;p=mkhDigits(p);
+ try{const d=await rpc("rcm_sim_trainer",{p_pin:p});TD=tdFrom(d,p);setTr(p)}
  catch(err){if(String(err).includes("denied")){dlg("رمز غير صحيح");return}
-  if(await sha(p)!==TR_HASH){dlg("رمز غير صحيح");return}
-  const L=localRecs(),people={};L.forEach(r=>{people[r.nid]={id:r.nid,full_name:r.name,national_id:r.nid,center:r.center,job:r.job}});
-  TD={online:false,tr:Object.values(people),at:L.map(r=>({tid:r.nid,sc:r.sc,scT:r.scT,mode:r.mode,score:r.score,err:r.err,sec:r.sec,ts:r.ts})),so:[]}}
+  dlg("تعذّر الاتصال، حاول مرة ثانية");return}
  renderDash();show("vDash");
 }
 let DC="";
 function centerReport(c){
- const{tr,at,so}=TD;const T=at.filter(r=>r.mode==="test");const best=(tid,sc)=>T.filter(r=>r.tid===tid&&r.sc===sc).reduce((a,r)=>Math.max(a,r.score),-1);
+ const{tr,at,so}=TD;const T=at.filter(r=>r.mode==="test");const best=(tid,sc)=>T.filter(r=>r.tid===tid&&scHit(r.sc,sc)).reduce((a,r)=>Math.max(a,r.score),-1);
  const L=document.querySelectorAll('#vHome .logos img');
  const list=tr.filter(t=>t.center===c);
  $("dashBody").innerHTML=`<div class="ctl noprint" style="margin-bottom:10px"><button class="btn sky" id="cPrint">🖨 طباعة / حفظ PDF</button><button class="btn ghost" id="cBack">رجوع للوحة</button></div>
  <div class="sheet" id="printArea"><div style="display:flex;justify-content:center;gap:10px"><img src="${L[0].src}" style="height:54px"><img src="${L[1].src}" style="height:54px"><img src="${L[2].src}" style="height:54px"></div>
  <h2>كشف إقرارات استلام وتسليم المهارات</h2><p style="text-align:center;margin-top:-6px;color:var(--grey)">برنامج تمكين دورة الإيرادات (RCM) · المركز: <b>${e(c)}</b> · تاريخ الكشف: ${new Date().toLocaleDateString("ar-SA-u-ca-gregory",{dateStyle:"long"})}</p>
- <table class="dt"><tr><th>#</th><th>الاسم</th><th>الهوية</th><th>الوظيفة</th><th>الإيميل الوزاري</th><th>المهارات المجتازة</th><th>رقم الإقرار / التاريخ</th><th>التوقيع</th></tr>
- ${list.map((t,i)=>{const req=reqOf(t.job),done=req.filter(id=>best(t.id,id)>=80).length,sg=so.filter(x=>x.trainee_id===t.id).slice(-1)[0];return `<tr><td>${i+1}</td><td>${e(t.full_name)}</td><td dir="ltr" style="text-align:right">${e(t.national_id)}</td><td>${e(t.job)}</td><td dir="ltr" style="text-align:right;font-size:11px">${e(t.email||"")}</td><td>${done}/${req.length}</td><td>${sg?e(sg.ref)+"<br><small>"+new Date(sg.created_at).toLocaleDateString("ar-SA-u-ca-gregory")+"</small>":'<span class="pill bad">لم يُستلم</span>'}</td><td>${sg&&sg.signature&&/^data:image\/png;base64,/.test(sg.signature)?`<img src="${sg.signature}" style="height:40px">`:""}</td></tr>`}).join("")}</table>
+ <table class="dt"><tr><th>#</th><th>الاسم</th><th>الجوال</th><th>الوظيفة</th><th>الإيميل الوزاري</th><th>المهارات المجتازة</th><th>رقم الإقرار / التاريخ</th><th>التوقيع</th></tr>
+ ${list.map((t,i)=>{const req=reqOf(t.job),done=req.filter(id=>best(t.id,id)>=80).length,sg=so.filter(x=>x.trainee_id===t.id).slice(-1)[0];return `<tr><td>${i+1}</td><td>${e(t.full_name)}</td><td dir="ltr" style="text-align:right">${e(t.mobile||"")}</td><td>${e(t.job)}</td><td dir="ltr" style="text-align:right;font-size:11px">${e(t.email||"")}</td><td>${done}/${req.length}</td><td>${sg?e(sg.ref)+"<br><small>"+new Date(sg.created_at).toLocaleDateString("ar-SA-u-ca-gregory")+"</small>":'<span class="pill bad">لم يُستلم</span>'}</td><td>${sg&&sg.signature&&/^data:image\/png;base64,/.test(sg.signature)?`<img src="${sg.signature}" style="height:40px">`:""}</td></tr>`}).join("")}</table>
  <p style="margin-top:14px;font-size:13px">إجمالي المتدرّبين: ${list.length} · استلموا المهارات: ${list.filter(t=>so.some(x=>x.trainee_id===t.id)).length}</p>
  <div style="display:flex;justify-content:space-between;margin-top:30px;font-size:13px"><div>منسّق التدريب: ....................</div><div>التوقيع: ....................</div></div></div>`;
  $("cPrint").onclick=()=>{try{window.print()}catch(_){}};$("cBack").onclick=renderDash;
@@ -1219,7 +1227,7 @@ function centerReport(c){
 function renderDash(){
  const{tr,at,so}=TD;const T=at.filter(r=>r.mode==="test");
  const avg=a=>a.length?Math.round(a.reduce((x,r)=>x+r.score,0)/a.length):0;
- const best=(tid,sc)=>T.filter(r=>r.tid===tid&&r.sc===sc).reduce((a,r)=>Math.max(a,r.score),-1);
+ const best=(tid,sc)=>T.filter(r=>r.tid===tid&&scHit(r.sc,sc)).reduce((a,r)=>Math.max(a,r.score),-1);
  const rows=tr.map(t=>{const req=reqOf(t.job),done=req.filter(id=>best(t.id,id)>=80).length,sg=so.filter(x=>x.trainee_id===t.id).slice(-1)[0];return{t,req,done,sg}});
  const signedN=rows.filter(r=>r.sg).length;
  const per=SC.map(s=>{const a=T.filter(r=>r.sc===s.id);return{s,n:a.length,avg:avg(a),pass:a.length?Math.round(a.filter(r=>r.score>=80).length/a.length*100):0}});
@@ -1227,19 +1235,20 @@ function renderDash(){
  const cs=[...new Set(tr.map(t=>t.center))].sort();
  $("dashBody").innerHTML=`${TD.online?"":'<div class="coachmsg bad">بدون إنترنت — تعرض نتائج هذا الجهاز فقط.</div>'}
  ${TD.online?'<div class="card" id="gateBox"></div>':""}
+ ${TD.online?'<a href="./journey.html#trainer" style="text-decoration:none;display:block"><div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px solid var(--sky)"><div style="font-size:36px">🏥</div><div style="flex:1;min-width:200px"><h2 style="margin:0">متابعة الجلسة وتعديل البيانات</h2><div style="color:var(--grey);font-size:13px">الحضور والأدوار، كل الحالات ومحطاتها، إيش كتب كل متدرّب، وتعديل أي بيانات</div></div><span class="btn sky">افتح ←</span></div></a>':""}
  <div class="card"><h2>📄 كشف مركز (للإرسال للرعاية الأولية)</h2><div class="row"><div class="fld"><label>اختر المركز</label><select class="in" id="dC">${cs.map(c=>`<option>${e(c)}</option>`).join("")}</select></div><button class="btn sky" id="dRep" ${cs.length?"":"disabled"}>عرض الكشف وطباعته</button></div></div>
  <div class="kp" style="margin:12px 0"><div class="kpi"><b>${tr.length}</b><span>متدرّب مسجّل</span></div><div class="kpi"><b>${signedN}</b><span>استلموا المهارات</span></div><div class="kpi"><b>${T.length}</b><span>اختبار</span></div><div class="kpi"><b>${avg(T)}</b><span>متوسط الدرجات</span></div><div class="kpi"><b>${T.length?Math.round(T.filter(r=>r.score>=80).length/T.length*100):0}%</b><span>نسبة النجاح (80+)</span></div></div>
- <div class="card"><h2>المتدرّبين</h2><p style="margin:-6px 0 10px;color:var(--grey);font-size:13px">اضغط على اسم المتدرّب عشان تفتح صفحته وتشوف شاشته مباشرة. 🟢 = فاتح المحاكي الآن. ${TD.online?`<button class="btn ghost" style="padding:2px 10px;font-size:12px" id="dRef">🔄 تحديث</button>`:""}</p><div style="overflow:auto"><table class="dt"><tr><th>الاسم</th><th>الهوية</th><th>المركز</th><th>الوظيفة</th><th>الإيميل</th><th>الإنجاز</th><th>استلام المهارات</th></tr>${rows.map(r=>`<tr><td><button class="btn ghost" style="padding:4px 10px;font-weight:700;text-align:right" data-tv="${e(r.t.id)}">${TD.live&&TD.live.has(r.t.id)?"🟢":"👁"} ${e(r.t.full_name)}</button></td><td dir="ltr" style="text-align:right">${e(r.t.national_id)}</td><td>${e(r.t.center)}</td><td>${e(r.t.job)}</td><td dir="ltr" style="text-align:right;font-size:12px">${e(r.t.email||"")}</td><td><div class="bar"><i style="width:${r.req.length?r.done/r.req.length*100:0}%;background:${r.done===r.req.length?"var(--ok)":"var(--sky)"}"></i></div><small>${r.done}/${r.req.length}</small></td><td>${r.sg?`<span class="pill ok">✅ ${e(r.sg.ref)}</span><br><small>${new Date(r.sg.created_at).toLocaleDateString("ar-SA-u-ca-gregory")}</small>`:'<span class="pill">لم يُستلم</span>'}</td></tr>`).join("")||'<tr><td colspan="7" style="text-align:center;color:var(--grey)">لا يوجد متدرّبين بعد</td></tr>'}</table></div></div>
+ <div class="card"><h2>المتدرّبين</h2><p style="margin:-6px 0 10px;color:var(--grey);font-size:13px">اضغط على اسم المتدرّب عشان تفتح صفحته وتشوف شاشته مباشرة. 🟢 = فاتح المحاكي الآن. ${TD.online?`<button class="btn ghost" style="padding:2px 10px;font-size:12px" id="dRef">🔄 تحديث</button>`:""}</p><div style="overflow:auto"><table class="dt"><tr><th>الاسم</th><th>الجوال</th><th>المركز</th><th>الوظيفة</th><th>الإيميل</th><th>الإنجاز</th><th>استلام المهارات</th></tr>${rows.map(r=>`<tr><td><button class="btn ghost" style="padding:4px 10px;font-weight:700;text-align:right" data-tv="${e(r.t.id)}">${TD.live&&TD.live.has(r.t.id)?"🟢":"👁"} ${e(r.t.full_name)}</button></td><td dir="ltr" style="text-align:right">${e(r.t.mobile||"")}</td><td>${e(r.t.center)}</td><td>${e(r.t.job)}</td><td dir="ltr" style="text-align:right;font-size:12px">${e(r.t.email||"")}</td><td><div class="bar"><i style="width:${r.req.length?r.done/r.req.length*100:0}%;background:${r.done===r.req.length?"var(--ok)":"var(--sky)"}"></i></div><small>${r.done}/${r.req.length}</small></td><td>${r.sg?`<span class="pill ok">✅ ${e(r.sg.ref)}</span><br><small>${new Date(r.sg.created_at).toLocaleDateString("ar-SA-u-ca-gregory")}</small>`:'<span class="pill">لم يُستلم</span>'}</td></tr>`).join("")||'<tr><td colspan="7" style="text-align:center;color:var(--grey)">لا يوجد متدرّبين بعد</td></tr>'}</table></div></div>
  <div class="card"><h2>حسب المركز</h2><table class="dt"><tr><th>المركز</th><th>متدرّبين</th><th>استلموا المهارات</th><th>متوسط الاختبارات</th></tr>${centers.map(c=>{const rs=rows.filter(r=>r.t.center===c),ids=new Set(rs.map(r=>r.t.id)),t=T.filter(a=>ids.has(a.tid));return `<tr><td>${e(c)}</td><td>${rs.length}</td><td>${rs.filter(r=>r.sg).length}</td><td>${t.length?avg(t):"—"}</td></tr>`}).join("")}</table></div>
  <div class="card"><h2>حسب المسار</h2><table class="dt"><tr><th>المسار</th><th>سيناريوهات</th><th>اختبارات</th><th>المتوسط</th><th>النجاح (80+)</th></tr>${[...new Set(SC.map(x=>x.track))].map(t=>{const ids=new Set(SC.filter(x=>x.track===t).map(x=>x.id)),a=T.filter(r=>ids.has(r.sc));return `<tr><td>${e(t)}${t===OBT?' <button class="btn ghost" style="padding:2px 10px;font-size:12px" data-og="1">📚 الدليل</button>':""}</td><td>${ids.size}</td><td>${a.length}</td><td>${a.length?avg(a):"—"}</td><td>${a.length?Math.round(a.filter(r=>r.score>=80).length/a.length*100)+"%":"—"}</td></tr>`}).join("")}</table></div>
  <div class="card"><h2>حسب السيناريو (الاختبارات)</h2><table class="dt"><tr><th>السيناريو</th><th>عدد</th><th>المتوسط</th><th style="width:35%">النجاح</th></tr>${per.map(p=>`<tr><td>${p.s.ic} ${e(p.s.title)}</td><td>${p.n}</td><td>${p.n?p.avg:"—"}</td><td><div class="bar"><i style="width:${p.pass}%;background:${p.pass>=80?"var(--ok)":"var(--sky)"}"></i></div><small>${p.n?p.pass+"%":""}</small></td></tr>`).join("")}</table></div>`;
  const dr=$("dRep");if(dr)dr.onclick=()=>centerReport($("dC").value);document.querySelectorAll("[data-og]").forEach(b=>b.onclick=openGuide);
  document.querySelectorAll("[data-tv]").forEach(b=>b.onclick=()=>traineeView(b.dataset.tv));gateBox();if($("dRef"))$("dRef").onclick=async()=>{try{TD=tdFrom(await rpc("rcm_sim_trainer",{p_pin:TD.pin}),TD.pin);renderDash()}catch(_){}};
 }
-async function csv(){const{tr,at,so}=TD;const name=id=>{const t=tr.find(x=>x.id===id);return t?[t.full_name,t.national_id,t.center,t.job,t.email||""]:["","","","",""]};
- const h=["date","name","national_id","center","job","email","scenario","mode","score","errors","seconds"];
+async function csv(){const{tr,at,so}=TD;const name=id=>{const t=tr.find(x=>x.id===id);return t?[t.full_name,t.mobile||"",t.center,t.job,t.email||""]:["","","","",""]};
+ const h=["date","name","mobile","center","job","email","scenario","mode","score","errors","seconds"];
  const rows=at.map(r=>[r.ts,...name(r.tid),r.scT,r.mode,r.score,r.err,r.sec]);
- const h2=["signoff_ref","name","national_id","center","job","email","date"];const rows2=so.map(x=>[x.ref,...name(x.trainee_id),x.created_at]);
+ const h2=["signoff_ref","name","mobile","center","job","email","date"];const rows2=so.map(x=>[x.ref,...name(x.trainee_id),x.created_at]);
  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  const txt="\ufeff"+[h.join(","),...rows.map(r=>r.map(q).join(",")),"",h2.join(","),...rows2.map(r=>r.map(q).join(","))].join("\n");
  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));a.download="rcm-sim-results.csv";document.body.appendChild(a);a.click();a.remove();return}catch(_){}
@@ -1338,7 +1347,10 @@ $("openDash").onclick=openDash;$("openGuide").onclick=openGuide;$("dGuide").oncl
 $("backHome").onclick=goHome;$("csv").onclick=csv;
 const sysEl=$("sys");
 sysEl.addEventListener("click",onClick);sysEl.addEventListener("input",onInput);sysEl.addEventListener("change",onChange);sysEl.addEventListener("keydown",onKey);
-try{if(sessionStorage.getItem("mkh_sim_ok")==="1")goHome()}catch(_){}
+(async()=>{const h=location.hash;
+ if(trPin()&&(h==="#dash"||h.startsWith("#live="))){history.replaceState(null,"",location.pathname);try{sessionStorage.setItem("mkh_sim_ok","1")}catch(_){}
+  await openDash();if(h.startsWith("#live=")&&TD)liveView(h.slice(6));return}
+ try{if(sessionStorage.getItem("mkh_sim_ok")==="1"||ls.get("mkh_j_pin",false))goHome()}catch(_){}})();
 </script>
 </body>
 </html>
