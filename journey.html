@@ -139,6 +139,7 @@ function go(){var p=window.mkhDigits($("mkhLockP").value);if(!p)return;$("mkhLoc
  .then(function(){$("mkhLockGo").disabled=false})}
 $("mkhLockGo").onclick=go;$("mkhLockP").onkeydown=function(ev){if(ev.key==="Enter")go()};
 window.mkhGate={check:check,apply:apply};
+window.mkhCodeOk=function(p){return p?call("rcm_sim_code",{p_code:String(p)},15000):Promise.resolve(false)};
 /* ---- live view: the trainee page mirrors its screen only while the trainer is watching ---- */
 var GIF="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 var PG=(location.pathname.split("/").pop()||"index.html"),W=false,lastS="",lastNote=null,needCss=true,pt=null,busy=false;
@@ -457,7 +458,6 @@ const $=id=>document.getElementById(id);
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
 const SB_URL="https://hnboiglmjxpyjfptremi.supabase.co",SB_KEY="sb_publishable_bxGXAMWgEu_R21tOb4Uzlw_iitA3i8y";
-const PIN="1448";
 let ME=ls.get("mkh_sim_me",null);if(ME&&ME.v!==2)ME.tid=null;
 let MODE=ls.get("mkh_j_mode","practice"),STN=null,R=null;
 const dmy=iso=>iso?iso.split("-").reverse().join("-"):"";
@@ -477,9 +477,10 @@ function ovClose(){$("ov").classList.add("hidden")}
 
 /* ---------- gate & home ---------- */
 function boot(){
- if(location.hash==="#trainer"&&!trPin()){ls.set("mkh_j_pin",true);goHome();askTr();return}if(trPin())return goHome();
- if(ls.get("mkh_j_pin",false))return goHome();
- show("vGate");$("pinGo").onclick=()=>{if(mkhDigits($("pinIn").value)===PIN){ls.set("mkh_j_pin",true);goHome()}else{$("pinErr").classList.remove("hidden")}};
+ if(trPin())return goHome();
+ show("vGate");$("pinGo").onclick=async()=>{const p=mkhDigits($("pinIn").value);try{if(await mkhCodeOk(p)){ls.set("mkh_j_pin",p);goHome()}else $("pinErr").classList.remove("hidden")}catch(_){toast("تعذّر الاتصال، حاول مرة ثانية")}};
+ if(location.hash==="#trainer")askTr();
+ else{const s=ls.get("mkh_j_pin",null);if(typeof s==="string")mkhCodeOk(s).then(ok=>{if(ok)goHome()}).catch(()=>{})}
  $("pinIn").onkeydown=ev=>{if(ev.key==="Enter")$("pinGo").click()};
 }
 function allowedStations(){if(!ME||SOLO)return Object.keys(STATIONS);const s=JOB2ST[ME.job];return s?[s]:[...Object.keys(STATIONS),"all"]}

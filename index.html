@@ -251,6 +251,7 @@ function go(){var p=window.mkhDigits($("mkhLockP").value);if(!p)return;$("mkhLoc
  .then(function(){$("mkhLockGo").disabled=false})}
 $("mkhLockGo").onclick=go;$("mkhLockP").onkeydown=function(ev){if(ev.key==="Enter")go()};
 window.mkhGate={check:check,apply:apply};
+window.mkhCodeOk=function(p){return p?call("rcm_sim_code",{p_code:String(p)},15000):Promise.resolve(false)};
 /* ---- live view: the trainee page mirrors its screen only while the trainer is watching ---- */
 var GIF="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 var PG=(location.pathname.split("/").pop()||"index.html"),W=false,lastS="",lastNote=null,needCss=true,pt=null,busy=false;
@@ -410,7 +411,6 @@ ping();setInterval(ping,10000);
 <script>
 "use strict";
 /* ================= constants & fake data ================= */
-const PIN_ENTRY="1448";
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const GOV={rank:3,name:"Saudi Government (Free)",agr:"Saudi Agreement (Free)",ins:"—",pol:"—",to:"—",st:"active",gov:true};
 const INS={
@@ -1337,7 +1337,7 @@ function rfUpd(){
 function openGuide(){renderGuide();show("vGuide")}
 
 /* ================= wiring ================= */
-$("pinGo").onclick=()=>{if(mkhDigits($("pinIn").value)===PIN_ENTRY){try{sessionStorage.setItem("mkh_sim_ok","1")}catch(_){}goHome()}else $("pinErr").classList.remove("hidden")};
+$("pinGo").onclick=async()=>{const p=mkhDigits($("pinIn").value);try{if(await mkhCodeOk(p)){ls.set("mkh_j_pin",p);goHome()}else $("pinErr").classList.remove("hidden")}catch(_){$("pinErr").classList.remove("hidden")}};
 $("pinIn").onkeydown=ev=>{if(ev.key==="Enter")$("pinGo").click()};
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 document.querySelectorAll("[data-mic]").forEach(b=>b.onclick=()=>dictate($(b.dataset.mic),b));
@@ -1350,7 +1350,7 @@ sysEl.addEventListener("click",onClick);sysEl.addEventListener("input",onInput);
 (async()=>{const h=location.hash;
  if(trPin()&&(h==="#dash"||h.startsWith("#live="))){history.replaceState(null,"",location.pathname);try{sessionStorage.setItem("mkh_sim_ok","1")}catch(_){}
   await openDash();if(h.startsWith("#live=")&&TD)liveView(h.slice(6));return}
- try{if(sessionStorage.getItem("mkh_sim_ok")==="1"||ls.get("mkh_j_pin",false))goHome()}catch(_){}})();
+ try{if(sessionStorage.getItem("mkh_tr_ok")==="1")return goHome();const s=ls.get("mkh_j_pin",null);if(typeof s==="string"&&await mkhCodeOk(s))goHome()}catch(_){}})();
 </script>
 </body>
 </html>
